@@ -37,8 +37,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Push artifacts to Maven
-        run: ./gradlew --no-daemon --no-parallel clean check publish
+      - name: Publish and release artifacts to Maven Central
+        run: ./gradlew --no-daemon --no-parallel clean check publishAndReleaseToMavenCentral
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
@@ -46,12 +46,6 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
           VERSION: ${{ steps.versiontag.outputs.version }}
-
-      - name: Finalize and publish Maven release
-        run: ./gradlew --no-daemon closeAndReleaseRepository
-        env:
-          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_USERNAME }}
-          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
 
       # The publish task above also generates the Dokka documentation.
       - name: Deploy to Github Pages
