@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Check out release tag
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       # Bumps the version number, creates a GitHub release, and tags this branch
       # with the new version number, like `refs/tag/v1.2.3`. This tag will then
