@@ -28,7 +28,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 
 internal class ActuatorTest {
-
     @Serializable
     data class ActuatorTestState(
         override val value: String,
@@ -57,120 +56,126 @@ internal class ActuatorTest {
     ) : State<String>
 
     @Test
-    fun `actuator state response mapping is correct`() = withConnection {
-        val sut = Actuator<ActuatorTestState, ActuatorTestSettableState>(
-            EntityId.fromString("actuator.test"),
-            connection = this,
-            mapper = mapper,
-            resolver = ServiceCommandResolver { entityId, _ ->
-                TurnOnServiceCommand(entityId)
-            },
-            stateType = typeOf<ActuatorTestState>(),
-        )
+    fun `actuator state response mapping is correct`() =
+        withConnection {
+            val sut =
+                Actuator<ActuatorTestState, ActuatorTestSettableState>(
+                    EntityId.fromString("actuator.test"),
+                    connection = this,
+                    mapper = mapper,
+                    resolver =
+                        ServiceCommandResolver { entityId, _ ->
+                            TurnOnServiceCommand(entityId)
+                        },
+                    stateType = typeOf<ActuatorTestState>(),
+                )
 
-        assertFailsWith<IllegalStateException> {
-            sut.state
+            assertFailsWith<IllegalStateException> {
+                sut.state
+            }
+
+            val testStateJson =
+                //language=json
+                """
+                {
+                    "entity_id":"test.object_id",
+                    "last_changed":"2016-11-26T01:37:24.265390+00:00",
+                    "state":"on",
+                    "attributes":{
+                        "array_attribute": [1,2,3,4,5],
+                        "int_attribute": 73,
+                        "double_attribute": 30.0,
+                        "boolean_attribute": true,
+                        "friendly_name":"Test Entity"
+                    },
+                    "last_updated":"2016-11-26T01:37:24.265390+00:00",
+                    "context": { "user_id": null }
+                 }
+                """.trimIndent()
+
+            val stateAsJsonObject = mapper.fromJson<JsonObject>(testStateJson)
+
+            sut.trySetStateFromAny(flattenStateAttributes(stateAsJsonObject))
+
+            assertEquals("on", sut.state.value)
+            assertEquals(true, sut.state.booleanAttribute)
+            assertEquals(73, sut.state.intAttribute)
+            assertEquals(listOf(1, 2, 3, 4, 5), sut.state.arrayAttribute)
+            assertEquals(30.0, sut.state.doubleAttribute)
+            assertEquals(FriendlyName("Test Entity"), sut.state.friendlyName)
+            assertEquals(Instant.parse("2016-11-26T01:37:24.265390+00:00"), sut.state.lastChanged)
+            assertEquals(Instant.parse("2016-11-26T01:37:24.265390+00:00"), sut.state.lastUpdated)
         }
 
-        val testStateJson =
-            //language=json
-            """
-            {
-                "entity_id":"test.object_id",
-                "last_changed":"2016-11-26T01:37:24.265390+00:00",
-                "state":"on",
-                "attributes":{
-                    "array_attribute": [1,2,3,4,5],
-                    "int_attribute": 73,
-                    "double_attribute": 30.0,
-                    "boolean_attribute": true,
-                    "friendly_name":"Test Entity"
-                },
-                "last_updated":"2016-11-26T01:37:24.265390+00:00",
-                "context": { "user_id": null }
-             }
-            """.trimIndent()
-
-        val stateAsJsonObject = mapper.fromJson<JsonObject>(testStateJson)
-
-        sut.trySetStateFromAny(flattenStateAttributes(stateAsJsonObject))
-
-        assertEquals("on", sut.state.value)
-        assertEquals(true, sut.state.booleanAttribute)
-        assertEquals(73, sut.state.intAttribute)
-        assertEquals(listOf(1, 2, 3, 4, 5), sut.state.arrayAttribute)
-        assertEquals(30.0, sut.state.doubleAttribute)
-        assertEquals(FriendlyName("Test Entity"), sut.state.friendlyName)
-        assertEquals(Instant.parse("2016-11-26T01:37:24.265390+00:00"), sut.state.lastChanged)
-        assertEquals(Instant.parse("2016-11-26T01:37:24.265390+00:00"), sut.state.lastUpdated)
-    }
-
     @Test
-    fun `actuator stores state and attributes youngest first`() = withConnection {
-        val sut = Actuator<ActuatorTestState, ActuatorTestSettableState>(
-            EntityId.fromString("actuator.test"),
-            connection = this,
-            mapper = mapper,
-            resolver = ServiceCommandResolver { entityId, _ ->
-                TurnOnServiceCommand(entityId)
-            },
-            stateType = typeOf<ActuatorTestState>(),
-        )
+    fun `actuator stores state and attributes youngest first`() =
+        withConnection {
+            val sut =
+                Actuator<ActuatorTestState, ActuatorTestSettableState>(
+                    EntityId.fromString("actuator.test"),
+                    connection = this,
+                    mapper = mapper,
+                    resolver =
+                        ServiceCommandResolver { entityId, _ ->
+                            TurnOnServiceCommand(entityId)
+                        },
+                    stateType = typeOf<ActuatorTestState>(),
+                )
 
-        val firstTestState =
-            //language=json
-            """
-            {
-                "entity_id":"test.object_id",
-                "last_changed":"2016-11-26T01:37:24.265390+00:00",
-                "state":"off",
-                "attributes":{
-                    "array_attribute": [1,2,3,4,5],
-                    "int_attribute": 73,
-                    "double_attribute": 30.0,
-                    "boolean_attribute": true,
-                    "friendly_name":"Test Entity"
-                },
-                "last_updated":"2016-11-26T01:37:24.265390+00:00",
-                "context": { "user_id": null }
-             }
-            """.trimIndent()
+            val firstTestState =
+                //language=json
+                """
+                {
+                    "entity_id":"test.object_id",
+                    "last_changed":"2016-11-26T01:37:24.265390+00:00",
+                    "state":"off",
+                    "attributes":{
+                        "array_attribute": [1,2,3,4,5],
+                        "int_attribute": 73,
+                        "double_attribute": 30.0,
+                        "boolean_attribute": true,
+                        "friendly_name":"Test Entity"
+                    },
+                    "last_updated":"2016-11-26T01:37:24.265390+00:00",
+                    "context": { "user_id": null }
+                 }
+                """.trimIndent()
 
-        val secondTestState =
-            //language=json
-            """
-            {
-                "entity_id":"test.object_id",
-                "last_changed":"2016-11-26T01:37:24.265390+00:00",
-                "state":"on",
-                "attributes":{
-                    "array_attribute": [1,2,3,4,5],
-                    "int_attribute": 73,
-                    "double_attribute": 30.0,
-                    "boolean_attribute": true,
-                    "friendly_name":"Test Entity"
-                },
-                "last_updated":"2016-11-26T01:37:24.265390+00:00",
-                "context": { "user_id": null }
-            }
-            """.trimIndent()
+            val secondTestState =
+                //language=json
+                """
+                {
+                    "entity_id":"test.object_id",
+                    "last_changed":"2016-11-26T01:37:24.265390+00:00",
+                    "state":"on",
+                    "attributes":{
+                        "array_attribute": [1,2,3,4,5],
+                        "int_attribute": 73,
+                        "double_attribute": 30.0,
+                        "boolean_attribute": true,
+                        "friendly_name":"Test Entity"
+                    },
+                    "last_updated":"2016-11-26T01:37:24.265390+00:00",
+                    "context": { "user_id": null }
+                }
+                """.trimIndent()
 
-        val firstStateAsJsonObject = mapper.fromJson<JsonObject>(firstTestState)
+            val firstStateAsJsonObject = mapper.fromJson<JsonObject>(firstTestState)
 
-        sut.trySetStateFromAny(flattenStateAttributes(firstStateAsJsonObject))
+            sut.trySetStateFromAny(flattenStateAttributes(firstStateAsJsonObject))
 
-        assertEquals(1, sut.history.size)
-        assertEquals(sut.history.first(), sut.state)
-        assertEquals("off", sut.state.value)
+            assertEquals(1, sut.history.size)
+            assertEquals(sut.history.first(), sut.state)
+            assertEquals("off", sut.state.value)
 
-        val secondStateAsJsonObject = mapper.fromJson<JsonObject>(secondTestState)
+            val secondStateAsJsonObject = mapper.fromJson<JsonObject>(secondTestState)
 
-        sut.trySetStateFromAny(flattenStateAttributes(secondStateAsJsonObject))
+            sut.trySetStateFromAny(flattenStateAttributes(secondStateAsJsonObject))
 
-        assertEquals(2, sut.history.size)
-        assertEquals(sut.history[1], sut.state)
-        assertEquals("on", sut.history[1].value)
-    }
+            assertEquals(2, sut.history.size)
+            assertEquals(sut.history[1], sut.state)
+            assertEquals("on", sut.history[1].value)
+        }
 
     // Tests - Parsing
 
@@ -600,15 +605,17 @@ internal class ActuatorTest {
         json: String,
         crossinline block: (Actuator<S, SS>) -> Unit,
     ) = withConnection {
-        val sut = Actuator<S, SS>(
-            EntityId.fromString("actuator.test"),
-            connection = this,
-            mapper = mapper,
-            resolver = ServiceCommandResolver { entityId, _ ->
-                TurnOnServiceCommand(entityId)
-            },
-            stateType = typeOf<S>(),
-        )
+        val sut =
+            Actuator<S, SS>(
+                EntityId.fromString("actuator.test"),
+                connection = this,
+                mapper = mapper,
+                resolver =
+                    ServiceCommandResolver { entityId, _ ->
+                        TurnOnServiceCommand(entityId)
+                    },
+                stateType = typeOf<S>(),
+            )
 
         val stateAsJsonObject = mapper.fromJson<JsonObject>(json)
         sut.trySetStateFromAny(flattenStateAttributes(stateAsJsonObject))

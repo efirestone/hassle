@@ -22,8 +22,13 @@ enum class MediaContentType {
     companion object : KSerializer<MediaContentType> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("MediaContentType", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = valueOf(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: MediaContentType) = encoder.encodeString(value.name)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: MediaContentType,
+        ) = encoder.encodeString(value.name)
 
         fun valueOf(string: String): MediaContentType {
             val uppercaseString = string.uppercase()

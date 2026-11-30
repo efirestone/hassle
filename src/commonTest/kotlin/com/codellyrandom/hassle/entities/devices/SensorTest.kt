@@ -15,7 +15,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 internal class SensorTest {
-
     @Test
     fun `parse luminance sensor`() {
         val json =
@@ -186,12 +185,13 @@ internal class SensorTest {
         json: String,
         crossinline block: (Sensor<S>) -> Unit,
     ) = withConnection {
-        val sut = Sensor<S>(
-            entityId = EntityId.fromString("sensor.foo"),
-            connection = this,
-            mapper = mapper,
-            stateType = typeOf<S>(),
-        )
+        val sut =
+            Sensor<S>(
+                entityId = EntityId.fromString("sensor.foo"),
+                connection = this,
+                mapper = mapper,
+                stateType = typeOf<S>(),
+            )
 
         val stateAsJsonObject = mapper.fromJson<JsonObject>(json)
         sut.trySetStateFromAny(flattenStateAttributes(stateAsJsonObject))

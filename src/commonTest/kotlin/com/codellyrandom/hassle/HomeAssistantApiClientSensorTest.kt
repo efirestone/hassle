@@ -8,7 +8,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 internal class HomeAssistantApiClientSensorTest {
-
     data class SensorState(
         override val value: String,
         val userId: UserId?,

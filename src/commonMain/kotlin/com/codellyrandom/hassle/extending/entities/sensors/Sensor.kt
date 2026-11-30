@@ -43,10 +43,8 @@ inline fun <S : State<*>, SV> Sensor<S>.onMeasurementValueChangedFrom(
     }
 }
 
-inline fun <S : State<SwitchableValue>> Sensor<S>.onTurnedOn(
-    crossinline f: Sensor<S>.(Switchable) -> Unit,
-) = onMeasurementValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
+inline fun <S : State<SwitchableValue>> Sensor<S>.onTurnedOn(crossinline f: Sensor<S>.(Switchable) -> Unit) =
+    onMeasurementValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
 
-inline fun <S : State<SwitchableValue>> Sensor<S>.onTurnedOff(
-    crossinline f: Sensor<S>.(Switchable) -> Unit,
-) = onMeasurementValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)
+inline fun <S : State<SwitchableValue>> Sensor<S>.onTurnedOff(crossinline f: Sensor<S>.(Switchable) -> Unit) =
+    onMeasurementValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)

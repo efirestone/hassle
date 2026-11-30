@@ -11,13 +11,20 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Initial.Companion::class)
-data class Initial private constructor(val value: Double) {
+data class Initial private constructor(
+    val value: Double,
+) {
     override fun toString(): String = value.toString()
 
     companion object : KSerializer<Initial> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Initial", PrimitiveKind.DOUBLE)
+
         override fun deserialize(decoder: Decoder) = Initial(decoder.decodeDouble())
-        override fun serialize(encoder: Encoder, value: Initial) = encoder.encodeDouble(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Initial,
+        ) = encoder.encodeDouble(value.value)
     }
 }

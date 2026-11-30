@@ -9,6 +9,11 @@ import kotlinx.serialization.encoding.Encoder
 
 object RegexSerializer : KSerializer<Regex> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("Regex", PrimitiveKind.STRING)
-    override fun serialize(encoder: Encoder, value: Regex) = encoder.encodeString(value.toString())
+
+    override fun serialize(
+        encoder: Encoder,
+        value: Regex,
+    ) = encoder.encodeString(value.toString())
+
     override fun deserialize(decoder: Decoder) = Regex(decoder.decodeString())
 }

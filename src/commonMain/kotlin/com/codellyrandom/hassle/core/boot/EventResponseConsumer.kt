@@ -28,20 +28,22 @@ internal class EventResponseConsumer(
 ) {
     private val logger = Logger
 
-    suspend fun consumeBlocking() = coroutineScope {
-        session.consumeEachMappedToResponse { response, frameText ->
-            when (response.type) {
-                ResponseType.EVENT -> {
-                    handleStateChangedResponse(frameText)
-                    handleEventResponse(frameText)
-                }
-                ResponseType.RESULT -> {
-                    handleSuccessResultResponse(frameText)
-                    handleErrorResultResponse(frameText)
+    suspend fun consumeBlocking() =
+        coroutineScope {
+            session.consumeEachMappedToResponse { response, frameText ->
+                when (response.type) {
+                    ResponseType.EVENT -> {
+                        handleStateChangedResponse(frameText)
+                        handleEventResponse(frameText)
+                    }
+
+                    ResponseType.RESULT -> {
+                        handleSuccessResultResponse(frameText)
+                        handleErrorResultResponse(frameText)
+                    }
                 }
             }
         }
-    }
 
     private inline fun <reified Response> mapFrameTextToResponse(frameText: Frame.Text): Response =
         objectMapper.fromJson(frameText.readText())

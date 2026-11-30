@@ -9,14 +9,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Icon.Companion::class)
-data class Icon(val value: String) {
+data class Icon(
+    val value: String,
+) {
     override fun toString(): String = "$value.icon"
 
     companion object : KSerializer<Icon> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Icon", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = Icon(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: Icon) = encoder.encodeString(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Icon,
+        ) = encoder.encodeString(value.value)
     }
 }
 

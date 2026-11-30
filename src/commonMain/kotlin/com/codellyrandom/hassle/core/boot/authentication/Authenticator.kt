@@ -8,7 +8,6 @@ internal class Authenticator(
     private val session: WebSocketSession,
     credentials: Credentials,
 ) {
-
     suspend fun authenticate() =
         consumeInitialResponse()
             .let { initialResponse ->
@@ -19,12 +18,22 @@ internal class Authenticator(
                         consumeAuthenticationResponse()
                             .let { authResponse ->
                                 when (authResponse.type) {
-                                    "auth_ok" -> logger.i { "Authenticated successfully to homeassistant version ${authResponse.haVersion}" }
-                                    "auth_invalid" -> logger.e { "Authentication failed. Server send: ${authResponse.message}" }
+                                    "auth_ok" -> {
+                                        logger.i {
+                                            "Authenticated successfully to homeassistant version ${authResponse.haVersion}"
+                                        }
+                                    }
+
+                                    "auth_invalid" -> {
+                                        logger.e { "Authentication failed. Server send: ${authResponse.message}" }
+                                    }
                                 }
                             }
                     }
-                    "auth_ok" -> logger.i { "Authenticated successfully (no authentication needed)." }
+
+                    "auth_ok" -> {
+                        logger.i { "Authenticated successfully (no authentication needed)." }
+                    }
                 }
             }
 
@@ -34,8 +43,7 @@ internal class Authenticator(
 
     private suspend fun consumeInitialResponse() = session.consumeInitialMessage<InitialResponse>()
 
-    private suspend fun consumeAuthenticationResponse() =
-        session.consumeInitialMessage<AuthResponse>()
+    private suspend fun consumeAuthenticationResponse() = session.consumeInitialMessage<AuthResponse>()
 
     private suspend fun sendAuthenticationMessage() =
         try {
