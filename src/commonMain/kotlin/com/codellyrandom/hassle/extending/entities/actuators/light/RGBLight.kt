@@ -20,7 +20,9 @@ fun HomeAssistantApiClient.RGBLight(objectId: ObjectId): RGBLight =
         objectId,
         ServiceCommandResolver { entityId, desiredState ->
             when (desiredState.value) {
-                SwitchableValue.OFF -> TurnOffServiceCommand(entityId)
+                SwitchableValue.OFF -> {
+                    TurnOffServiceCommand(entityId)
+                }
 
                 SwitchableValue.ON -> {
                     desiredState.hsColor?.let {
@@ -46,7 +48,9 @@ fun HomeAssistantApiClient.RGBLight(objectId: ObjectId): RGBLight =
                     } ?: TurnOnServiceCommand(entityId)
                 }
 
-                SwitchableValue.UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                SwitchableValue.UNAVAILABLE -> {
+                    throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                }
             }
         },
     )
@@ -93,15 +97,25 @@ suspend fun RGBLight.setBrightness(level: Brightness) {
     setDesiredState(RGBLightSettableState(SwitchableValue.ON, level))
 }
 
-suspend fun RGBLight.setRGB(red: Int, green: Int, blue: Int) {
+suspend fun RGBLight.setRGB(
+    red: Int,
+    green: Int,
+    blue: Int,
+) {
     setDesiredState(RGBLightSettableState(SwitchableValue.ON, rgbColor = RGBColor(red, green, blue)))
 }
 
-suspend fun RGBLight.setHS(hue: Double, saturation: Double) {
+suspend fun RGBLight.setHS(
+    hue: Double,
+    saturation: Double,
+) {
     setDesiredState(RGBLightSettableState(SwitchableValue.ON, hsColor = HSColor(hue, saturation)))
 }
 
-suspend fun RGBLight.setXY(x: Double, y: Double) {
+suspend fun RGBLight.setXY(
+    x: Double,
+    y: Double,
+) {
     setDesiredState(RGBLightSettableState(SwitchableValue.ON, xyColor = XYColor(x, y)))
 }
 

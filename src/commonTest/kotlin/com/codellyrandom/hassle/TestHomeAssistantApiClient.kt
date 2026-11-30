@@ -33,9 +33,16 @@ class TestHomeAssistantApiClient(
 
     override fun setEventHandlerExceptionHandler(f: (Throwable) -> Unit) {}
 
-    override suspend fun emitEvent(eventType: String, eventData: Any?) {}
+    override suspend fun emitEvent(
+        eventType: String,
+        eventData: Any?,
+    ) {}
 
-    override suspend fun <C : Command, T : Any> await(command: C, commandType: KType, resultType: KType): T {
+    override suspend fun <C : Command, T : Any> await(
+        command: C,
+        commandType: KType,
+        resultType: KType,
+    ): T {
         val commandJson = Json.parseToJsonElement(objectMapper.toJson(command, commandType))
         val commandName = commandJson.jsonObject["type"]?.jsonPrimitive?.content
         val responseJsonString = responsesByCommandType[commandName]
@@ -43,9 +50,12 @@ class TestHomeAssistantApiClient(
         requireNotNull(responseJsonString) { "No test response is registered for the command type $commandName" }
 
         // Remove the command wrapper shell
-        val responseJson = Json.parseToJsonElement(responseJsonString)
-            .jsonArray.first()
-            .jsonObject["result"]
+        val responseJson =
+            Json
+                .parseToJsonElement(responseJsonString)
+                .jsonArray
+                .first()
+                .jsonObject["result"]
 
         requireNotNull(responseJson) { "No result is present in registered test response for the command type $commandName" }
 
@@ -54,11 +64,17 @@ class TestHomeAssistantApiClient(
 
     override fun setErrorResponseHandler(errorResponseHandler: (ErrorResponseData) -> Unit) {}
 
-    override fun <S : State<*>> Sensor(id: EntityId, stateType: KType): Sensor<S> {
+    override fun <S : State<*>> Sensor(
+        id: EntityId,
+        stateType: KType,
+    ): Sensor<S> {
         TODO("Not yet implemented")
     }
 
-    fun setResponse(jsonString: String, forCommandType: String) {
+    fun setResponse(
+        jsonString: String,
+        forCommandType: String,
+    ) {
         responsesByCommandType[forCommandType] = jsonString
     }
 }

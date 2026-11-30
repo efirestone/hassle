@@ -13,19 +13,14 @@ fun HomeAssistantApiClient.attachIosActionHandler(eventHandler: EventHandlerFunc
 data class IosActionEventData(
     @SerialName("sourceDeviceID")
     val sourceDeviceID: String,
-
     @SerialName("actionID")
     val actionID: String,
-
     @SerialName("actionName")
     val actionName: String,
-
     @SerialName("sourceDeviceName")
     val sourceDeviceName: String,
-
     @SerialName("sourceDevicePermanentID")
     val sourceDevicePermanentID: String,
-
     @SerialName("triggerSource")
     val triggerSource: String,
 )
@@ -33,19 +28,14 @@ data class IosActionEventData(
 data class IosNotificationActionEventData<AD>(
     @SerialName("sourceDeviceName")
     val sourceDeviceName: String,
-
     @SerialName("sourceDeviceID")
     val sourceDeviceID: String,
-
     @SerialName("actionName")
     val actionName: String,
-
     @SerialName("sourceDevicePermanentID")
     val sourceDevicePermanentID: String?,
-
     @SerialName("textInput")
     val textInput: String?,
-
     @SerialName("action_data")
     val actionData: AD?,
 )
@@ -53,7 +43,9 @@ data class IosNotificationActionEventData<AD>(
 fun <AD> HomeAssistantApiClient.attachIosNotificationActionHandler(eventHandler: EventHandlerFunction<IosNotificationActionEventData<AD>>) =
     attachEventHandler(NOTIFICATION_ACTION_FIRED.eventType, eventHandler)
 
-internal enum class IosEventType(val value: String) {
+internal enum class IosEventType(
+    val value: String,
+) {
     ACTION_FIRED("ios.action_fired"),
     NOTIFICATION_ACTION_FIRED("ios.notification_action_fired"),
 }

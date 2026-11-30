@@ -11,12 +11,13 @@ class AuthRequestTest {
         val authRequest = AuthRequest(accessToken = "abcd1234")
 
         val json = objectMapper.toJson(authRequest)
-        val expected = """
-        {
-            "type": "auth",
-            "access_token": "abcd1234"
-        }
-        """.trimIndent()
+        val expected =
+            """
+            {
+                "type": "auth",
+                "access_token": "abcd1234"
+            }
+            """.trimIndent()
 
         assertEquals(expected, json)
     }

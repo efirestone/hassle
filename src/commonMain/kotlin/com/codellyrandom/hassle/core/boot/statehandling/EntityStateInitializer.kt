@@ -19,7 +19,6 @@ internal class EntityStateInitializer(
     private val actuatorStateUpdater: ActuatorStateUpdater,
     private val entityRegistrationValidation: EntityRegistrationValidation,
 ) {
-
     private val logger = Logger
 
     private val statesRequest = GetStatesCommand()
@@ -36,9 +35,10 @@ internal class EntityStateInitializer(
 
     private fun setInitialEntityState(stateResponse: StatesResponse) {
         if (stateResponse.success) {
-            val statesByEntityId: Map<EntityId, JsonObject> = stateResponse.result.associateBy { state ->
-                session.objectMapper.fromJson(state["entity_id"]!!, typeOf<EntityId>())
-            }
+            val statesByEntityId: Map<EntityId, JsonObject> =
+                stateResponse.result.associateBy { state ->
+                    session.objectMapper.fromJson(state["entity_id"]!!, typeOf<EntityId>())
+                }
             entityRegistrationValidation.validate(statesByEntityId.map { it.key })
             for (state in statesByEntityId) {
                 sensorStateUpdater(flattenStateAttributes(state.value), state.key)

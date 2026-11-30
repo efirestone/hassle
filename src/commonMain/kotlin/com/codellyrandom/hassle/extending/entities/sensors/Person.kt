@@ -12,8 +12,7 @@ import kotlinx.serialization.Serializable
 
 typealias Person = Sensor<PersonState>
 
-fun HomeAssistantApiClient.Person(objectId: ObjectId): Person =
-    Sensor(EntityId.fromPair("person".domain to objectId))
+fun HomeAssistantApiClient.Person(objectId: ObjectId): Person = Sensor(EntityId.fromPair("person".domain to objectId))
 
 @Serializable
 class PersonState(
@@ -39,5 +38,4 @@ val Person.isAway
 inline fun Person.onArrivedHome(crossinline f: Person.(Switchable) -> Unit) =
     onMeasurementValueChangedFrom("home".zone to "not_home".zone, f)
 
-inline fun Person.onLeftHome(crossinline f: Person.(Switchable) -> Unit) =
-    onMeasurementValueChangedFrom("not_home".zone to "home".zone, f)
+inline fun Person.onLeftHome(crossinline f: Person.(Switchable) -> Unit) = onMeasurementValueChangedFrom("not_home".zone to "home".zone, f)

@@ -46,10 +46,8 @@ inline fun <S : State<*>, Settable : Any, SV> Actuator<S, Settable>.onStateValue
     }
 }
 
-inline fun <S : State<SwitchableValue>> Actuator<S, *>.onTurnedOn(
-    crossinline f: Actuator<S, *>.(Switchable) -> Unit,
-) = onStateValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
+inline fun <S : State<SwitchableValue>> Actuator<S, *>.onTurnedOn(crossinline f: Actuator<S, *>.(Switchable) -> Unit) =
+    onStateValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
 
-inline fun <S : State<SwitchableValue>> Actuator<S, *>.onTurnedOff(
-    crossinline f: Actuator<S, *>.(Switchable) -> Unit,
-) = onStateValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)
+inline fun <S : State<SwitchableValue>> Actuator<S, *>.onTurnedOff(crossinline f: Actuator<S, *>.(Switchable) -> Unit) =
+    onStateValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)

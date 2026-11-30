@@ -10,7 +10,10 @@ import com.codellyrandom.hassle.events.EventHandler
  * @property errorResponse see [ErrorResponse]
  *
  */
-data class ErrorResponseData(val commandId: Int, val errorResponse: ErrorResponse)
+data class ErrorResponseData(
+    val commandId: Int,
+    val errorResponse: ErrorResponse,
+)
 
 internal class ErrorResponseHandlerImpl(
     private val f: (ErrorResponseData) -> Unit,

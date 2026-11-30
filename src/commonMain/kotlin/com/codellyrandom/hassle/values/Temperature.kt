@@ -9,12 +9,19 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable
-data class Temperature(val value: Double) {
+data class Temperature(
+    val value: Double,
+) {
     internal companion object : KSerializer<Temperature> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Temperature", PrimitiveKind.DOUBLE)
+
         override fun deserialize(decoder: Decoder) = Temperature(decoder.decodeDouble())
-        override fun serialize(encoder: Encoder, value: Temperature) = encoder.encodeDouble(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Temperature,
+        ) = encoder.encodeDouble(value.value)
     }
 }
 

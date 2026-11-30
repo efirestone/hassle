@@ -9,14 +9,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Zone.Companion::class)
-data class Zone(val value: String) {
+data class Zone(
+    val value: String,
+) {
     override fun toString(): String = value
 
     companion object : KSerializer<Zone> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Zone", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = Zone(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: Zone) = encoder.encodeString(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Zone,
+        ) = encoder.encodeString(value.value)
     }
 }
 

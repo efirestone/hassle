@@ -28,9 +28,13 @@ fun HomeAssistantApiClient.Television(objectId: ObjectId): Television =
                     } ?: TurnOnServiceCommand(entityId)
                 }
 
-                SwitchableValue.OFF -> TurnOffServiceCommand(entityId)
+                SwitchableValue.OFF -> {
+                    TurnOffServiceCommand(entityId)
+                }
 
-                SwitchableValue.UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                SwitchableValue.UNAVAILABLE -> {
+                    throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                }
             }
         },
     )
@@ -99,8 +103,6 @@ suspend fun Television.setSource(source: MediaSource) {
     setDesiredState(TelevisionSettableState(value = SwitchableValue.ON, source = source))
 }
 
-fun Television.onTurnedOn(f: Television.(Switchable) -> Unit) =
-    onStateValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
+fun Television.onTurnedOn(f: Television.(Switchable) -> Unit) = onStateValueChangedFrom(SwitchableValue.OFF to SwitchableValue.ON, f)
 
-fun Television.onTurnedOff(f: Television.(Switchable) -> Unit) =
-    onStateValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)
+fun Television.onTurnedOff(f: Television.(Switchable) -> Unit) = onStateValueChangedFrom(SwitchableValue.ON to SwitchableValue.OFF, f)

@@ -31,7 +31,6 @@ fun HomeAssistantApiClient.DimmableLight(objectId: ObjectId): DimmableLight =
             } ?: when (desiredState.value) {
                 OFF -> TurnOffServiceCommand(entityId)
                 ON -> TurnOnServiceCommand(entityId)
-
                 UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
             }
         },
@@ -41,7 +40,6 @@ fun HomeAssistantApiClient.DimmableLight(objectId: ObjectId): DimmableLight =
 class DimmableLightState(
     override val value: SwitchableValue,
     val brightness: Brightness? = null,
-
     @SerialName("supported_features")
     val supportedFeatures: Int,
     @SerialName("user_id")

@@ -14,7 +14,6 @@ import kotlin.reflect.typeOf
  * The client object for interacting with the Home Assistant WebSocket API.
  */
 interface HomeAssistantApiClient {
-
     /**
      * The action that gets executed when an exception occurs while connecting to Home Assistant.
      *
@@ -53,7 +52,10 @@ interface HomeAssistantApiClient {
      * @param eventType the type of event to emit.
      * @param eventData the data to be sent with the event (optional).
      */
-    suspend fun emitEvent(eventType: String, eventData: Any? = null)
+    suspend fun emitEvent(
+        eventType: String,
+        eventData: Any? = null,
+    )
 
     /**
      * Sends a JSON command over the Home Assistant websocket and
@@ -61,7 +63,11 @@ interface HomeAssistantApiClient {
      *
      * @return The JSON text of the response.
      */
-    suspend fun <C : Command, T : Any> await(command: C, commandType: KType, resultType: KType): T
+    suspend fun <C : Command, T : Any> await(
+        command: C,
+        commandType: KType,
+        resultType: KType,
+    ): T
 
     /**
      * Attaches an error response handler to the API client.

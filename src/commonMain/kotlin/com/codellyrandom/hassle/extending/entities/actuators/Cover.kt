@@ -27,11 +27,15 @@ fun HomeAssistantApiClient.PositionableCover(objectId: ObjectId): PositionableCo
         objectId,
         ServiceCommandResolver { entityId, state ->
             when (state.value) {
-                PositionableCoverValue.OPEN -> state.currentPosition?.let { position ->
-                    SetCoverPositionServiceCommand(entityId, position)
-                } ?: OpenCoverServiceCommand(entityId)
+                PositionableCoverValue.OPEN -> {
+                    state.currentPosition?.let { position ->
+                        SetCoverPositionServiceCommand(entityId, position)
+                    } ?: OpenCoverServiceCommand(entityId)
+                }
 
-                PositionableCoverValue.CLOSED -> CloseCoverServiceCommand(entityId)
+                PositionableCoverValue.CLOSED -> {
+                    CloseCoverServiceCommand(entityId)
+                }
             }
         },
     )
@@ -41,7 +45,6 @@ class PositionableCoverState(
     override val value: PositionableCoverValue,
     @SerialName("current_position")
     val currentPosition: Position? = null,
-
     val working: Working,
     @SerialName("user_id")
     val userId: UserId?,

@@ -13,11 +13,9 @@ import kotlin.reflect.typeOf
  * Base factories
  */
 
-internal inline fun <reified S : State<*>> HomeAssistantApiClient.Sensor(id: EntityId): Sensor<S> =
-    Sensor(id, typeOf<S>())
+internal inline fun <reified S : State<*>> HomeAssistantApiClient.Sensor(id: EntityId): Sensor<S> = Sensor(id, typeOf<S>())
 
 internal inline fun <reified S : State<*>, reified Settable : Any> HomeAssistantApiClient.Actuator(
     id: EntityId,
     serviceCommandResolver: ServiceCommandResolver<Settable>,
-): Actuator<S, Settable> =
-    (this as HomeAssistantApiClientImpl).Actuator(id, typeOf<S>(), serviceCommandResolver)
+): Actuator<S, Settable> = (this as HomeAssistantApiClientImpl).Actuator(id, typeOf<S>(), serviceCommandResolver)

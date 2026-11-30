@@ -9,15 +9,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Service.Companion::class)
-data class Service(val value: String) {
+data class Service(
+    val value: String,
+) {
     companion object : KSerializer<Service> {
-        fun fromDevice(device: Device): Service =
-            Service(device.value)
+        fun fromDevice(device: Device): Service = Service(device.value)
 
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Service", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = Service(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: Service) = encoder.encodeString(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Service,
+        ) = encoder.encodeString(value.value)
     }
 }
 

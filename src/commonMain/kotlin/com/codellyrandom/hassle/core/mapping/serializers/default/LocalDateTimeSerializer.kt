@@ -11,8 +11,13 @@ import kotlinx.serialization.encoding.Encoder
 class LocalDateTimeSerializer : KSerializer<LocalDateTime> {
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("LocalDateTime", PrimitiveKind.STRING)
-    override fun deserialize(decoder: Decoder) = LocalDateTime
-        .parse(decoder.decodeString().replace(' ', 'T'))
-    override fun serialize(encoder: Encoder, value: LocalDateTime) =
-        encoder.encodeString(value.toString().replace('T', ' '))
+
+    override fun deserialize(decoder: Decoder) =
+        LocalDateTime
+            .parse(decoder.decodeString().replace(' ', 'T'))
+
+    override fun serialize(
+        encoder: Encoder,
+        value: LocalDateTime,
+    ) = encoder.encodeString(value.toString().replace('T', ' '))
 }
