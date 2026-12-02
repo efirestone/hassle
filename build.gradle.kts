@@ -2,8 +2,8 @@ import org.jetbrains.dokka.gradle.DokkaTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import javax.xml.parsers.DocumentBuilderFactory
 
-val kermitVersion: String by project
-val ktorVersion: String by project
+val kermitVersion = property("kermitVersion") as String
+val ktorVersion = property("ktorVersion") as String
 
 plugins {
     kotlin("multiplatform") version "2.4.21"
