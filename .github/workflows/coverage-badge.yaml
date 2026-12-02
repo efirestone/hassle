@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v6
         with:
           java-version: '18'
           distribution: 'adopt'
@@ -22,7 +22,7 @@ jobs:
           echo "COVERAGE=$(${{github.workspace}}/gradlew -q printLineCoverage)" >> $GITHUB_ENV
 
       - name: Update dynamic badge gist
-        uses: schneegans/dynamic-badges-action@v1.5.0
+        uses: schneegans/dynamic-badges-action@v1.9.0
         with:
           auth: ${{secrets.CODE_COVERAGE_BADGE_GIST_SECRET}}
           gistID: c0ce7cc127468dff2f4c6ef179768d34
