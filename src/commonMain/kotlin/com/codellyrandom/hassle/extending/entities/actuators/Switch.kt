@@ -30,7 +30,6 @@ fun HomeAssistantApiClient.PowerMeasuringSwitch(objectId: ObjectId): PowerSwitch
 @Serializable
 class PowerSwitchState(
     override val value: SwitchableValue,
-
     @SerialName("power_consumption")
     val powerConsumption: PowerConsumption,
     @SerialName("user_id")

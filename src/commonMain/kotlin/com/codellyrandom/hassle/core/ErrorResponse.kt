@@ -9,4 +9,7 @@ import kotlinx.serialization.Serializable
  * @property message error message returning from home assistant
  */
 @Serializable
-data class ErrorResponse(val code: String, val message: String)
+data class ErrorResponse(
+    val code: String,
+    val message: String,
+)

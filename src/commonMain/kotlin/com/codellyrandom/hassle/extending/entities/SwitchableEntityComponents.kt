@@ -6,7 +6,9 @@ import com.codellyrandom.hassle.values.EntityId
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-data class SwitchableSettableState(val value: SwitchableValue)
+data class SwitchableSettableState(
+    val value: SwitchableValue,
+)
 
 @Serializable
 enum class SwitchableValue {
@@ -20,10 +22,11 @@ enum class SwitchableValue {
     UNAVAILABLE,
 }
 
-internal fun mapSwitchable(entityId: EntityId, switchableValue: SwitchableValue) =
-    when (switchableValue) {
-        SwitchableValue.ON -> TurnOnServiceCommand(entityId)
-        SwitchableValue.OFF -> TurnOffServiceCommand(entityId)
-
-        SwitchableValue.UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
-    }
+internal fun mapSwitchable(
+    entityId: EntityId,
+    switchableValue: SwitchableValue,
+) = when (switchableValue) {
+    SwitchableValue.ON -> TurnOnServiceCommand(entityId)
+    SwitchableValue.OFF -> TurnOffServiceCommand(entityId)
+    SwitchableValue.UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+}

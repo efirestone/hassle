@@ -36,4 +36,6 @@ class InputSelectState(
     val lastUpdated: Instant,
 ) : State<Option>
 
-data class InputSelectSettableState(val value: Option)
+data class InputSelectSettableState(
+    val value: Option,
+)

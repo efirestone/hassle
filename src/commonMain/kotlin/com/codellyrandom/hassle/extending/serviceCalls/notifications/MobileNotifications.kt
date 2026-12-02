@@ -12,17 +12,24 @@ private const val REQUEST_LOCATION_UPDATE = "request_location_update"
 
 // - Public API
 
-suspend fun HomeAssistantApiClient.notifyMobileApp(device: Device, message: String, title: String? = null) =
-    (this as HomeAssistantApiClientImpl).send(SendNotificationServiceCommand(device, message, title))
+suspend fun HomeAssistantApiClient.notifyMobileApp(
+    device: Device,
+    message: String,
+    title: String? = null,
+) = (this as HomeAssistantApiClientImpl).send(SendNotificationServiceCommand(device, message, title))
 
-suspend fun HomeAssistantApiClient.notifyMobileApp(device: Device, messageBuilder: MobileNotificationData.() -> Unit) =
-    (this as HomeAssistantApiClientImpl).send(SendNotificationServiceCommand(device, messageBuilder = messageBuilder))
+suspend fun HomeAssistantApiClient.notifyMobileApp(
+    device: Device,
+    messageBuilder: MobileNotificationData.() -> Unit,
+) = (this as HomeAssistantApiClientImpl).send(SendNotificationServiceCommand(device, messageBuilder = messageBuilder))
 
-suspend fun HomeAssistantApiClient.notifyMobileApp(vararg devices: Device, title: String, message: String) =
-    devices.forEach { device -> notifyMobileApp(device, message, title) }
+suspend fun HomeAssistantApiClient.notifyMobileApp(
+    vararg devices: Device,
+    title: String,
+    message: String,
+) = devices.forEach { device -> notifyMobileApp(device, message, title) }
 
-suspend fun HomeAssistantApiClient.requestLocationUpdate(device: Device) =
-    notifyMobileApp(device, message = REQUEST_LOCATION_UPDATE)
+suspend fun HomeAssistantApiClient.requestLocationUpdate(device: Device) = notifyMobileApp(device, message = REQUEST_LOCATION_UPDATE)
 
 suspend fun HomeAssistantApiClient.requestLocationUpdate(vararg devices: Device) =
     devices.forEach { device -> notifyMobileApp(device, message = REQUEST_LOCATION_UPDATE) }
@@ -40,20 +47,28 @@ class MobileNotificationData {
     var entityId: EntityId? = null
 
     enum class PresentationOptions {
-        ALERT, BATCH, SOUND
+        ALERT,
+        BATCH,
+        SOUND,
     }
 
     fun push(builder: PushData.() -> Unit) = push.apply(builder)
+
     fun mapActionData(builder: MapActionData.() -> Unit) {
         actionData = MapActionData().apply(builder)
     }
 
-    fun attachment(url: String? = null, contentType: String? = null, hideThumbnail: Boolean = false) {
-        attachment = AttachmentData(
-            url = url,
-            contentType = contentType,
-            hideThumbnail = hideThumbnail,
-        )
+    fun attachment(
+        url: String? = null,
+        contentType: String? = null,
+        hideThumbnail: Boolean = false,
+    ) {
+        attachment =
+            AttachmentData(
+                url = url,
+                contentType = contentType,
+                hideThumbnail = hideThumbnail,
+            )
     }
 }
 
@@ -74,7 +89,11 @@ class PushData {
     var badge: Int? = null
     var category: String? = null
 
-    fun sound(name: String = "default", critical: Int? = null, volume: Double? = null) {
+    fun sound(
+        name: String = "default",
+        critical: Int? = null,
+        volume: Double? = null,
+    ) {
         sound = SoundData(name, critical, volume)
     }
 }

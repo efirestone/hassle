@@ -9,7 +9,9 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(PresetMode.Companion::class)
-data class PresetMode(val value: String) {
+data class PresetMode(
+    val value: String,
+) {
     override fun toString(): String = value
 
     val isNone
@@ -18,8 +20,13 @@ data class PresetMode(val value: String) {
     companion object : KSerializer<PresetMode> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("PresetMode", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = PresetMode(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: PresetMode) = encoder.encodeString(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: PresetMode,
+        ) = encoder.encodeString(value.value)
     }
 }
 

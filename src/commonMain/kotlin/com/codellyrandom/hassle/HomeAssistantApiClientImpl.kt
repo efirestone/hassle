@@ -44,40 +44,43 @@ internal typealias ActuatorsByEntity = MutableMap<Actuator<*, *>, EntityId>
 internal typealias EventHandlerByEventType = MutableMap<EventType, EventSubscription<*>>
 internal typealias HassApiCommandHistory = MutableMap<EntityId, CommandImpl>
 
-fun homeAssistantApiClient(credentials: Credentials, coroutineScope: CoroutineScope): HomeAssistantApiClient =
-    HomeAssistantApiClientImpl(credentials, coroutineScope)
+fun homeAssistantApiClient(
+    credentials: Credentials,
+    coroutineScope: CoroutineScope,
+): HomeAssistantApiClient = HomeAssistantApiClientImpl(credentials, coroutineScope)
 
 internal class HomeAssistantApiClientImpl(
     private val credentials: Credentials,
     coroutineScope: CoroutineScope,
 ) : HomeAssistantApiClient {
-
     private val logger = Logger
     val mapper: ObjectMapper = ObjectMapper()
-    private val connection: Connection = Connection(
-        credentials,
-        coroutineScope,
-        mapper,
-        { connectionExceptionHandler(it) },
-    )
+    private val connection: Connection =
+        Connection(
+            credentials,
+            coroutineScope,
+            mapper,
+            { connectionExceptionHandler(it) },
+        )
 
-    private val httpClient = HttpClient {
-        install(ContentNegotiation) {
-            json(
-                SerializationJson {
-                    isLenient = true
-                    ignoreUnknownKeys = true
-                },
-            )
-        }
+    private val httpClient =
+        HttpClient {
+            install(ContentNegotiation) {
+                json(
+                    SerializationJson {
+                        isLenient = true
+                        ignoreUnknownKeys = true
+                    },
+                )
+            }
 
-        defaultRequest {
-            host = credentials.host
-            port = credentials.port
-            header("Authorization", "Bearer ${credentials.accessToken}")
-            header("Content-Type", "application/json")
+            defaultRequest {
+                host = credentials.host
+                port = credentials.port
+                header("Authorization", "Bearer ${credentials.accessToken}")
+                header("Content-Type", "application/json")
+            }
         }
-    }
 
     private val commandId = atomic(0)
     private var session: WebSocketSession? = null
@@ -102,7 +105,9 @@ internal class HomeAssistantApiClientImpl(
     }
 
     private var errorResponseHandlerFunction: (ErrorResponseData) -> Unit = { errorResponseData ->
-        logger.e { "CommandId: ${errorResponseData.commandId} - errorCode: ${errorResponseData.errorResponse.code} | message: ${errorResponseData.errorResponse.message}" }
+        logger.e {
+            "CommandId: ${errorResponseData.commandId} - errorCode: ${errorResponseData.errorResponse.code} | message: ${errorResponseData.errorResponse.message}"
+        }
     }
 
     /**
@@ -163,14 +168,21 @@ internal class HomeAssistantApiClientImpl(
         eventHandlerExceptionHandlerFunction = f
     }
 
-    override suspend fun emitEvent(eventType: String, eventData: Any?) {
+    override suspend fun emitEvent(
+        eventType: String,
+        eventData: Any?,
+    ) {
         httpClient.post {
             url.encodedPath = "/api/events/$eventType"
             setBody(eventData ?: EmptyContent)
         }
     }
 
-    override suspend fun <C : Command, T : Any> await(command: C, commandType: KType, resultType: KType): T {
+    override suspend fun <C : Command, T : Any> await(
+        command: C,
+        commandType: KType,
+        resultType: KType,
+    ): T {
         val id = send(command, commandType)
         return session!!.consumeSingleMessage(id, resultType)
     }
@@ -185,36 +197,46 @@ internal class HomeAssistantApiClientImpl(
      * @param command the command to send
      * @return The ID of the command that was sent.
      */
-    internal suspend inline fun <reified C : Command> send(command: C): Int {
-        return send(command, typeOf<C>())
-    }
+    internal suspend inline fun <reified C : Command> send(command: C): Int = send(command, typeOf<C>())
 
-    internal suspend fun <C : Command> send(command: C, commandType: KType): Int {
+    internal suspend fun <C : Command> send(
+        command: C,
+        commandType: KType,
+    ): Int {
         val id = commandId.incrementAndGet()
         val commandWithId = command.copy(id) // has to be called within single thread to prevent race conditions
         mapper.toJson(commandWithId, commandType).let { serializedCommand ->
             // TODO: Reconnect if session is missing
-            session!!.callWebSocketApi(serializedCommand)
+            session!!
+                .callWebSocketApi(serializedCommand)
                 .also { logger.i { "Called hass api with message: $serializedCommand" } }
         }
         return id
     }
 
-    private fun registerSensor(entityId: EntityId, sensor: Sensor<*>) {
+    private fun registerSensor(
+        entityId: EntityId,
+        sensor: Sensor<*>,
+    ) {
         check(!sensorsByApiName.containsKey(entityId)) { "Sensor with id: $entityId already exists." }
         sensorsByApiName[entityId] = sensor
         logger.i { "Registered Sensor with id: $entityId" }
     }
 
-    private fun registerActuator(entityId: EntityId, actuator: Actuator<*, *>) {
+    private fun registerActuator(
+        entityId: EntityId,
+        actuator: Actuator<*, *>,
+    ) {
         check(!actuatorsByApiName.containsKey(entityId)) { "Actuator with id: $entityId already exists." }
         actuatorsByApiName[entityId] = actuator
         actuatorsByEntity[actuator] = entityId
         logger.i { "Registered Actuator with id: $entityId" }
     }
 
-    private fun <ED> registerEventSubscription(eventType: EventType, eventDataType: KType) =
-        EventSubscription<ED>(this, mapper, eventDataType).also { eventSubscriptionsByEventType[eventType] = it }
+    private fun <ED> registerEventSubscription(
+        eventType: EventType,
+        eventDataType: KType,
+    ) = EventSubscription<ED>(this, mapper, eventDataType).also { eventSubscriptionsByEventType[eventType] = it }
 
     override fun connect() =
         connection.connect c@{
@@ -226,37 +248,42 @@ internal class HomeAssistantApiClientImpl(
             this@HomeAssistantApiClientImpl.session = this
             val serviceStore = ServiceStoreImpl()
             val authenticator = Authenticator(this, credentials)
-            val serviceStoreInitializer = ServiceStoreInitializer(
-                this@HomeAssistantApiClientImpl,
-                this,
-                serviceStore,
-            )
-            val hassEventSubscriber = HassEventSubscriber(
-                this,
-                eventSubscriptionsByEventType,
-                this@HomeAssistantApiClientImpl,
-            )
+            val serviceStoreInitializer =
+                ServiceStoreInitializer(
+                    this@HomeAssistantApiClientImpl,
+                    this,
+                    serviceStore,
+                )
+            val hassEventSubscriber =
+                HassEventSubscriber(
+                    this,
+                    eventSubscriptionsByEventType,
+                    this@HomeAssistantApiClientImpl,
+                )
 
-            val entityStateInitializer = EntityStateInitializer(
-                this@HomeAssistantApiClientImpl,
-                this,
-                SensorStateUpdater(sensorsByApiName),
-                ActuatorStateUpdater(actuatorsByApiName),
-                EntityRegistrationValidation(actuatorsByApiName, sensorsByApiName),
-            )
+            val entityStateInitializer =
+                EntityStateInitializer(
+                    this@HomeAssistantApiClientImpl,
+                    this,
+                    SensorStateUpdater(sensorsByApiName),
+                    ActuatorStateUpdater(actuatorsByApiName),
+                    EntityRegistrationValidation(actuatorsByApiName, sensorsByApiName),
+                )
 
-            val stateChangeEventSubscriber = StateChangeEventSubscriber(
-                this@HomeAssistantApiClientImpl,
-                this,
-            )
-            val eventResponseConsumer = EventResponseConsumer(
-                this,
-                mapper,
-                SensorStateUpdater(sensorsByApiName),
-                ActuatorStateUpdater(actuatorsByApiName),
-                eventSubscriptionsByEventType,
-                errorResponseHandlerFunction,
-            )
+            val stateChangeEventSubscriber =
+                StateChangeEventSubscriber(
+                    this@HomeAssistantApiClientImpl,
+                    this,
+                )
+            val eventResponseConsumer =
+                EventResponseConsumer(
+                    this,
+                    mapper,
+                    SensorStateUpdater(sensorsByApiName),
+                    ActuatorStateUpdater(actuatorsByApiName),
+                    eventSubscriptionsByEventType,
+                    errorResponseHandlerFunction,
+                )
 
             authenticator.authenticate()
             serviceStoreInitializer.initialize()

@@ -41,4 +41,6 @@ class InputTextState(
     val lastUpdated: Instant,
 ) : State<String>
 
-data class InputTextSettableState(val value: String)
+data class InputTextSettableState(
+    val value: String,
+)

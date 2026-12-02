@@ -25,24 +25,29 @@ internal class Connection(
         launch {
             try {
                 when (credentials.isSecure) {
-                    true -> httpClient.secureWebSocket(
-                        method = method,
-                        host = credentials.host,
-                        port = credentials.port,
-                        path = path,
-                        block = {
-                            block(WebSocketSession(this, objectMapper))
-                        },
-                    )
-                    false -> httpClient.webSocket(
-                        method = method,
-                        host = credentials.host,
-                        port = credentials.port,
-                        path = path,
-                        block = {
-                            block(WebSocketSession(this, objectMapper))
-                        },
-                    )
+                    true -> {
+                        httpClient.secureWebSocket(
+                            method = method,
+                            host = credentials.host,
+                            port = credentials.port,
+                            path = path,
+                            block = {
+                                block(WebSocketSession(this, objectMapper))
+                            },
+                        )
+                    }
+
+                    false -> {
+                        httpClient.webSocket(
+                            method = method,
+                            host = credentials.host,
+                            port = credentials.port,
+                            path = path,
+                            block = {
+                                block(WebSocketSession(this, objectMapper))
+                            },
+                        )
+                    }
                 }
             } catch (exception: Throwable) {
                 exceptionHandler(exception)

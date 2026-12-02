@@ -15,12 +15,15 @@ import kotlinx.serialization.Serializable
 
 typealias Thermostat = Actuator<ThermostatState, ThermostatSettableState>
 
-fun HomeAssistantApiClient.Thermostat(objectId: ObjectId): Thermostat {
-    return ClimateControl(
+fun HomeAssistantApiClient.Thermostat(objectId: ObjectId): Thermostat =
+    ClimateControl(
         objectId,
         ServiceCommandResolver { entityId, desiredState ->
             when (desiredState.value) {
-                OFF -> TurnOffServiceCommand(entityId)
+                OFF -> {
+                    TurnOffServiceCommand(entityId)
+                }
+
                 HEAT -> {
                     desiredState.temperature?.let { temperature ->
                         SetTemperatureServiceCommand(
@@ -35,7 +38,6 @@ fun HomeAssistantApiClient.Thermostat(objectId: ObjectId): Thermostat {
             }
         },
     )
-}
 
 @Serializable
 class ThermostatState(
@@ -92,16 +94,13 @@ suspend fun Thermostat.turnOff() = setDesiredState(ThermostatSettableState(OFF))
 
 suspend fun Thermostat.turnOn() = setDesiredState(ThermostatSettableState(HEAT))
 
-suspend fun Thermostat.setPreset(preset: PresetMode) =
-    setDesiredState(ThermostatSettableState(HEAT, presetMode = preset))
+suspend fun Thermostat.setPreset(preset: PresetMode) = setDesiredState(ThermostatSettableState(HEAT, presetMode = preset))
 
 suspend fun Thermostat.setTargetTemperature(temperature: Temperature) =
     setDesiredState(ThermostatSettableState(HEAT, temperature = temperature))
 
 suspend fun Thermostat.turnOnBoost() = setPreset("boost".presetMode)
 
-fun Thermostat.onTurnedOn(f: Thermostat.(Switchable) -> Unit) =
-    onStateValueChangedFrom(OFF to HEAT, f)
+fun Thermostat.onTurnedOn(f: Thermostat.(Switchable) -> Unit) = onStateValueChangedFrom(OFF to HEAT, f)
 
-fun Thermostat.onTurnedOff(f: Thermostat.(Switchable) -> Unit) =
-    onStateValueChangedFrom(HEAT to OFF, f)
+fun Thermostat.onTurnedOff(f: Thermostat.(Switchable) -> Unit) = onStateValueChangedFrom(HEAT to OFF, f)

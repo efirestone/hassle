@@ -20,30 +20,35 @@ fun HomeAssistantApiClient.RGBWLight(objectId: ObjectId): RGBWLight =
         objectId,
         ServiceCommandResolver { entityId, desiredState ->
             when (desiredState.value) {
-                SwitchableValue.OFF -> TurnOffServiceCommand(entityId)
+                SwitchableValue.OFF -> {
+                    TurnOffServiceCommand(entityId)
+                }
 
                 SwitchableValue.ON -> {
-                    val serviceData = desiredState.colorTemp?.let {
-                        when (it.unit) {
-                            ColorTemperature.Unit.MIRED -> TurnOnLightServiceCommand.ServiceData(colorTemp = it)
-                            ColorTemperature.Unit.KELVIN -> TurnOnLightServiceCommand.ServiceData(kelvin = it)
+                    val serviceData =
+                        desiredState.colorTemp?.let {
+                            when (it.unit) {
+                                ColorTemperature.Unit.MIRED -> TurnOnLightServiceCommand.ServiceData(colorTemp = it)
+                                ColorTemperature.Unit.KELVIN -> TurnOnLightServiceCommand.ServiceData(kelvin = it)
+                            }
+                        } ?: desiredState.hsColor?.let {
+                            TurnOnLightServiceCommand.ServiceData(hsColor = it)
+                        } ?: desiredState.rgbColor?.let {
+                            TurnOnLightServiceCommand.ServiceData(rgbColor = it)
+                        } ?: desiredState.brightness?.let {
+                            TurnOnLightServiceCommand.ServiceData(brightness = it)
+                        } ?: desiredState.xyColor?.let {
+                            TurnOnLightServiceCommand.ServiceData(xyColor = it)
                         }
-                    } ?: desiredState.hsColor?.let {
-                        TurnOnLightServiceCommand.ServiceData(hsColor = it)
-                    } ?: desiredState.rgbColor?.let {
-                        TurnOnLightServiceCommand.ServiceData(rgbColor = it)
-                    } ?: desiredState.brightness?.let {
-                        TurnOnLightServiceCommand.ServiceData(brightness = it)
-                    } ?: desiredState.xyColor?.let {
-                        TurnOnLightServiceCommand.ServiceData(xyColor = it)
-                    }
 
                     serviceData?.let {
                         TurnOnLightServiceCommand(entityId, serviceData)
                     } ?: TurnOnServiceCommand(entityId)
                 }
 
-                SwitchableValue.UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                SwitchableValue.UNAVAILABLE -> {
+                    throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                }
             }
         },
     )
@@ -60,7 +65,6 @@ data class RGBWLightState(
     val xyColor: XYColor? = null,
     @SerialName("color_temp")
     val colorTemp: ColorTemperature? = null,
-
     @SerialName("supported_features")
     val supportedFeatures: Int,
     @SerialName("user_id")
@@ -88,14 +92,21 @@ suspend fun RGBWLight.turnOff() = setDesiredState(RGBWLightSettableState(Switcha
 
 suspend fun RGBWLight.setBrightness(level: Brightness) = setDesiredState(RGBWLightSettableState(SwitchableValue.ON, level))
 
-suspend fun RGBWLight.setRGB(red: Int, green: Int, blue: Int) =
-    setDesiredState(RGBWLightSettableState(SwitchableValue.ON, rgbColor = RGBColor(red, green, blue)))
+suspend fun RGBWLight.setRGB(
+    red: Int,
+    green: Int,
+    blue: Int,
+) = setDesiredState(RGBWLightSettableState(SwitchableValue.ON, rgbColor = RGBColor(red, green, blue)))
 
-suspend fun RGBWLight.setHS(hue: Double, saturation: Double) =
-    setDesiredState(RGBWLightSettableState(SwitchableValue.ON, hsColor = HSColor(hue, saturation)))
+suspend fun RGBWLight.setHS(
+    hue: Double,
+    saturation: Double,
+) = setDesiredState(RGBWLightSettableState(SwitchableValue.ON, hsColor = HSColor(hue, saturation)))
 
-suspend fun RGBWLight.setXY(x: Double, y: Double) =
-    setDesiredState(RGBWLightSettableState(SwitchableValue.ON, xyColor = XYColor(x, y)))
+suspend fun RGBWLight.setXY(
+    x: Double,
+    y: Double,
+) = setDesiredState(RGBWLightSettableState(SwitchableValue.ON, xyColor = XYColor(x, y)))
 
 suspend fun RGBWLight.setColorTemperature(temperature: ColorTemperature) =
     setDesiredState(RGBWLightSettableState(SwitchableValue.ON, colorTemp = temperature))

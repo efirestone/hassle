@@ -8,9 +8,17 @@ internal fun <S : Any> ServiceCommandResolver(resolverFunction: ServiceCommandRe
     ServiceCommandResolverImpl(resolverFunction)
 
 internal interface ServiceCommandResolver<S> {
-    fun resolve(entityId: EntityId, desiredState: S): ServiceCommand
+    fun resolve(
+        entityId: EntityId,
+        desiredState: S,
+    ): ServiceCommand
 }
 
-internal class ServiceCommandResolverImpl<S>(private val resolverFunction: ServiceCommandResolverFunction<S>) : ServiceCommandResolver<S> {
-    override fun resolve(entityId: EntityId, desiredState: S): ServiceCommand = resolverFunction(entityId, desiredState)
+internal class ServiceCommandResolverImpl<S>(
+    private val resolverFunction: ServiceCommandResolverFunction<S>,
+) : ServiceCommandResolver<S> {
+    override fun resolve(
+        entityId: EntityId,
+        desiredState: S,
+    ): ServiceCommand = resolverFunction(entityId, desiredState)
 }

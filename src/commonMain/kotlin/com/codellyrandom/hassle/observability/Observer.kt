@@ -40,12 +40,18 @@ interface Observable<E> {
 internal class ObserverImpl<E>(
     private val f: ObserverFunction<E>,
     private val exceptionHandler: ObserverExceptionHandler,
-) : Switchable, Observer<E> {
-
+) : Switchable,
+    Observer<E> {
     private val enabled = atomic(true)
 
-    override fun enable() { enabled.getAndSet(true) }
-    override fun disable() { enabled.getAndSet(false) }
+    override fun enable() {
+        enabled.getAndSet(true)
+    }
+
+    override fun disable() {
+        enabled.getAndSet(false)
+    }
+
     override fun isEnabled(): Boolean = enabled.value
 
     override fun update(entity: E) {

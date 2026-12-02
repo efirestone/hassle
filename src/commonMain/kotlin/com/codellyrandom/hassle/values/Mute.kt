@@ -11,14 +11,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Mute.Companion::class)
-data class Mute private constructor(val value: Boolean) {
+data class Mute private constructor(
+    val value: Boolean,
+) {
     override fun toString(): String = value.toString()
 
     companion object : KSerializer<Mute> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Mute", PrimitiveKind.BOOLEAN)
+
         override fun deserialize(decoder: Decoder) = Mute(decoder.decodeBoolean())
-        override fun serialize(encoder: Encoder, value: Mute) = encoder.encodeBoolean(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Mute,
+        ) = encoder.encodeBoolean(value.value)
 
         val TRUE: Mute get() = Mute(true)
 

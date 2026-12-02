@@ -8,7 +8,6 @@ import kotlinx.atomicfu.atomic
  * From https://gist.github.com/ToxicBakery/05d3d98256aaae50bfbde04ae0c62dbd
  */
 class CircularArray<T> : Iterable<T> {
-
     /**
      * Creates a new instance of the array with the given size.
      */
@@ -66,11 +65,12 @@ class CircularArray<T> : Iterable<T> {
 
     public fun clone(): CircularArray<T> = CircularArray(this)
 
-    override fun iterator(): Iterator<T> = object : Iterator<T> {
-        private val index = atomic(0)
+    override fun iterator(): Iterator<T> =
+        object : Iterator<T> {
+            private val index = atomic(0)
 
-        override fun hasNext(): Boolean = index.value < size
+            override fun hasNext(): Boolean = index.value < size
 
-        override fun next(): T = get(index.getAndIncrement())
-    }
+            override fun next(): T = get(index.getAndIncrement())
+        }
 }

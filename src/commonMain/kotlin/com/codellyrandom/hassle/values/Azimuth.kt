@@ -9,14 +9,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Azimuth.Companion::class)
-data class Azimuth(val value: Double) {
+data class Azimuth(
+    val value: Double,
+) {
     override fun toString(): String = value.toString()
 
     companion object : KSerializer<Azimuth> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Azimuth", PrimitiveKind.DOUBLE)
+
         override fun deserialize(decoder: Decoder) = Azimuth(decoder.decodeDouble())
-        override fun serialize(encoder: Encoder, value: Azimuth) = encoder.encodeDouble(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Azimuth,
+        ) = encoder.encodeDouble(value.value)
     }
 }
 

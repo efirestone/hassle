@@ -11,7 +11,7 @@ plugins {
     id("com.vanniktech.maven.publish") version "0.25.3"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
-    id("org.jlleitschuh.gradle.ktlint") version "11.5.0"
+    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     id("org.jetbrains.dokka") version "1.8.20"
 }
 
@@ -74,9 +74,10 @@ kotlin {
 }
 
 tasks.create<Delete>("cleanDokka") {
-    delete = setOf(
-        layout.buildDirectory.dir("dokka"),
-    )
+    delete =
+        setOf(
+            layout.buildDirectory.dir("dokka"),
+        )
 }
 
 tasks.withType<DokkaTask>().configureEach {
@@ -139,6 +140,6 @@ detekt {
 }
 
 ktlint {
-    version.set("0.50.0")
+    version.set("1.8.0")
     ignoreFailures.set(false)
 }

@@ -3,21 +3,34 @@ package com.codellyrandom.hassle.core.boot.servicestore
 interface ServiceStore {
     val list: MutableMap<String, List<String>>
 
-    operator fun set(domain: String, services: List<String>)
+    operator fun set(
+        domain: String,
+        services: List<String>,
+    )
+
     operator fun get(domain: String) = list[domain]
+
     operator fun contains(domain: String): Boolean
+
     fun clear()
 }
 
 internal class ServiceStoreImpl :
-    Iterable<MutableMap.MutableEntry<String, List<String>>>, ServiceStore {
+    Iterable<MutableMap.MutableEntry<String, List<String>>>,
+    ServiceStore {
     override val list = createMapForServiceStore<String, List<String>>(10)
+
     override operator fun iterator() = list.iterator()
-    override operator fun set(domain: String, services: List<String>) {
+
+    override operator fun set(
+        domain: String,
+        services: List<String>,
+    ) {
         list[domain] = services
     }
 
     override operator fun contains(domain: String) = list.containsKey(domain)
+
     override fun clear() = list.clear()
 }
 
