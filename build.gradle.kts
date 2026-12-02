@@ -1,16 +1,16 @@
 import org.jetbrains.dokka.gradle.DokkaTask
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import javax.xml.parsers.DocumentBuilderFactory
 
 val kermitVersion: String by project
 val ktorVersion: String by project
 
 plugins {
-    kotlin("multiplatform") version "1.9.10"
-    kotlin("plugin.serialization") version "1.9.10"
+    kotlin("multiplatform") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
     id("com.vanniktech.maven.publish") version "0.25.3"
     id("io.gitlab.arturbosch.detekt") version "1.23.0"
-    id("org.jetbrains.kotlinx.kover") version "0.7.4"
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.jlleitschuh.gradle.ktlint") version "11.5.0"
     id("org.jetbrains.dokka") version "1.8.20"
 }
@@ -22,18 +22,17 @@ repositories {
     mavenCentral()
 }
 
-@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
-    jvm {
-        compilations.all {
-            kotlinOptions {
-                freeCompilerArgs = listOf("-Xjsr305=strict", "-opt-in=kotlin.RequiresOptIn")
-                jvmTarget = "1.8"
-            }
-        }
+    compilerOptions {
+        optIn.add("kotlin.RequiresOptIn")
     }
 
-    targetHierarchy.default()
+    jvm {
+        compilerOptions {
+            freeCompilerArgs.add("-Xjsr305=strict")
+            jvmTarget.set(JvmTarget.JVM_1_8)
+        }
+    }
 
     linuxX64()
     linuxArm64()
@@ -41,9 +40,8 @@ kotlin {
     macosArm64()
 
     sourceSets {
-        val commonMain by getting {
+        commonMain {
             dependencies {
-                implementation(kotlin("stdlib-common"))
                 implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
                 implementation("io.ktor:ktor-client-core:$ktorVersion")
                 implementation("io.ktor:ktor-client-websockets:$ktorVersion")
@@ -56,24 +54,22 @@ kotlin {
                 api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
             }
         }
-        val commonTest by getting {
+        commonTest {
             dependencies {
                 implementation(kotlin("test"))
                 implementation(kotlin("reflect"))
             }
         }
-        val jvmMain by getting {
+        jvmMain {
             dependencies {
                 implementation("io.ktor:ktor-client-cio-jvm:$ktorVersion")
             }
         }
-        val jvmTest by getting
-        val nativeMain by getting {
+        nativeMain {
             dependencies {
                 implementation("io.ktor:ktor-client-cio:$ktorVersion")
             }
         }
-        val nativeTest by getting
     }
 }
 
@@ -92,7 +88,7 @@ tasks.register("printLineCoverage") {
     group = "verification" // Put into the same group as the `kover` tasks
     dependsOn("koverXmlReport")
     doLast {
-        val report = layout.buildDirectory.file("/reports/kover/report.xml")
+        val report = layout.buildDirectory.file("reports/kover/report.xml")
 
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report.get().asFile)
         val rootNode = doc.firstChild
