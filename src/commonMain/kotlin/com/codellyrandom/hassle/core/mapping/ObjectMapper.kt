@@ -15,7 +15,10 @@ class ObjectMapper(
     private val logger: Logger = Logger,
 ) {
     @Suppress("UNCHECKED_CAST")
-    fun <Target : Any> fromJson(json: JsonElement, type: KType): Target {
+    fun <Target : Any> fromJson(
+        json: JsonElement,
+        type: KType,
+    ): Target {
         try {
             return delegate.decodeFromJsonElement(
                 deserializer = delegate.serializersModule.serializer(type) as KSerializer<Target>,
@@ -28,7 +31,10 @@ class ObjectMapper(
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun <Target : Any> fromJson(json: String, type: KType): Target {
+    fun <Target : Any> fromJson(
+        json: String,
+        type: KType,
+    ): Target {
         try {
             return delegate.decodeFromString(
                 deserializer = delegate.serializersModule.serializer(type) as KSerializer<Target>,
@@ -41,7 +47,10 @@ class ObjectMapper(
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun <Destination : Any> toJson(from: Destination, type: KType): String {
+    fun <Destination : Any> toJson(
+        from: Destination,
+        type: KType,
+    ): String {
         try {
             return delegate.encodeToString(
                 serializer = delegate.serializersModule.serializer(type) as KSerializer<Destination>,
@@ -55,8 +64,7 @@ class ObjectMapper(
 
     inline fun <reified Target : Any> fromJson(json: String): Target = fromJson(json, typeOf<Target>())
 
-    inline fun <reified Destination : Any> toJson(value: Destination): String =
-        toJson(value, type = typeOf<Destination>())
+    inline fun <reified Destination : Any> toJson(value: Destination): String = toJson(value, type = typeOf<Destination>())
 }
 
 private fun makeJson(builder: SerializersModuleBuilder.() -> Unit = {}) =
@@ -65,7 +73,8 @@ private fun makeJson(builder: SerializersModuleBuilder.() -> Unit = {}) =
         isLenient = true
         prettyPrint = true
         ignoreUnknownKeys = true
-        serializersModule = SerializersModule {
-            builder(this)
-        }
+        serializersModule =
+            SerializersModule {
+                builder(this)
+            }
     }

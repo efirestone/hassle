@@ -9,13 +9,20 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(MediaDuration.Companion::class)
-data class MediaDuration(val value: Double) {
+data class MediaDuration(
+    val value: Double,
+) {
     override fun toString(): String = value.toString()
 
     companion object : KSerializer<MediaDuration> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("MediaDuration", PrimitiveKind.DOUBLE)
+
         override fun deserialize(decoder: Decoder) = MediaDuration(decoder.decodeDouble())
-        override fun serialize(encoder: Encoder, value: MediaDuration) = encoder.encodeDouble(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: MediaDuration,
+        ) = encoder.encodeDouble(value.value)
     }
 }

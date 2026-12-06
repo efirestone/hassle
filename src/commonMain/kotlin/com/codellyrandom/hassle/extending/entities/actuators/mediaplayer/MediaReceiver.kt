@@ -15,35 +15,44 @@ import kotlinx.serialization.Serializable
 
 typealias MediaReceiver = MediaPlayer<MediaReceiverState, MediaReceiverSettableState>
 
-fun HomeAssistantApiClient.MediaReceiver(objectId: ObjectId): MediaReceiver =
-    MediaReceiver(EntityId(Domain("media_player"), objectId))
+fun HomeAssistantApiClient.MediaReceiver(objectId: ObjectId): MediaReceiver = MediaReceiver(EntityId(Domain("media_player"), objectId))
 
 fun HomeAssistantApiClient.MediaReceiver(entityId: EntityId): MediaReceiver =
     Actuator(
         entityId,
         ServiceCommandResolver { storedEntityId, desiredState ->
             when (desiredState.value) {
-                IDLE ->
+                IDLE -> {
                     desiredState.isVolumeMuted?.let { MuteVolumeServiceCommand(storedEntityId, it) }
                         ?: desiredState.volumeLevel?.let { SetVolumeServiceCommand(storedEntityId, it) }
                         ?: TurnOnServiceCommand(storedEntityId)
+                }
 
-                PAUSED ->
+                PAUSED -> {
                     desiredState.volumeLevel?.let { SetVolumeServiceCommand(storedEntityId, it) }
                         ?: desiredState.mediaPosition?.let { SetSeekPositionServiceCommand(storedEntityId, it) }
                         ?: desiredState.isVolumeMuted?.let { MuteVolumeServiceCommand(storedEntityId, it) }
                         ?: PauseMediaServiceCommand(storedEntityId)
+                }
 
-                PLAYING ->
+                PLAYING -> {
                     desiredState.mediaPosition?.let { SetSeekPositionServiceCommand(storedEntityId, it) }
                         ?: desiredState.isVolumeMuted?.let { MuteVolumeServiceCommand(storedEntityId, it) }
                         ?: desiredState.volumeLevel?.let { SetVolumeServiceCommand(storedEntityId, it) }
                         ?: ResumeMediaServiceCommand(storedEntityId)
+                }
 
-                OFF -> TurnOffServiceCommand(storedEntityId)
+                OFF -> {
+                    TurnOffServiceCommand(storedEntityId)
+                }
 
-                UNKNOWN -> throw IllegalStateException("State cannot be changed to UNKNOWN")
-                UNAVAILABLE -> throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                UNKNOWN -> {
+                    throw IllegalStateException("State cannot be changed to UNKNOWN")
+                }
+
+                UNAVAILABLE -> {
+                    throw IllegalStateException("State cannot be changed to UNAVAILABLE")
+                }
             }
         },
     )
@@ -136,8 +145,10 @@ suspend fun MediaReceiver.turnOff() = setDesiredState(MediaReceiverSettableState
 
 suspend fun MediaReceiver.play() = setDesiredState(MediaReceiverSettableState(value = PLAYING))
 
-suspend fun MediaReceiver.play(contentType: MediaContentType, contentId: MediaContentId) =
-    send(PlayMediaServiceCommand(entityId, contentType, contentId))
+suspend fun MediaReceiver.play(
+    contentType: MediaContentType,
+    contentId: MediaContentId,
+) = send(PlayMediaServiceCommand(entityId, contentType, contentId))
 
 suspend fun MediaReceiver.pause() = setDesiredState(MediaReceiverSettableState(value = PAUSED))
 
@@ -149,14 +160,11 @@ suspend fun MediaReceiver.setVolumeTo(level: VolumeLevel) {
     setDesiredState(MediaReceiverSettableState(value = state.value, volumeLevel = level))
 }
 
-suspend fun MediaReceiver.muteVolume() =
-    setDesiredState(MediaReceiverSettableState(value = state.value, isVolumeMuted = Mute.TRUE))
+suspend fun MediaReceiver.muteVolume() = setDesiredState(MediaReceiverSettableState(value = state.value, isVolumeMuted = Mute.TRUE))
 
-suspend fun MediaReceiver.unMuteVolume() =
-    setDesiredState(MediaReceiverSettableState(value = state.value, isVolumeMuted = Mute.FALSE))
+suspend fun MediaReceiver.unMuteVolume() = setDesiredState(MediaReceiverSettableState(value = state.value, isVolumeMuted = Mute.FALSE))
 
-fun MediaReceiver.onPlaybackStarted(f: MediaReceiver.(Switchable) -> Unit) =
-    onStateValueChangedFrom(IDLE to PLAYING, f)
+fun MediaReceiver.onPlaybackStarted(f: MediaReceiver.(Switchable) -> Unit) = onStateValueChangedFrom(IDLE to PLAYING, f)
 
 fun MediaReceiver.onPlaybackStopped(f: MediaReceiver.(Switchable) -> Unit) =
     attachObserver {
@@ -169,14 +177,10 @@ fun MediaReceiver.onPlaybackStopped(f: MediaReceiver.(Switchable) -> Unit) =
         }
     }
 
-fun MediaReceiver.onPlaybackPaused(f: MediaReceiver.(Switchable) -> Unit) =
-    onStateValueChangedFrom(PLAYING to PAUSED, f)
+fun MediaReceiver.onPlaybackPaused(f: MediaReceiver.(Switchable) -> Unit) = onStateValueChangedFrom(PLAYING to PAUSED, f)
 
-fun MediaReceiver.onPlaybackResumed(f: MediaReceiver.(Switchable) -> Unit) =
-    onStateValueChangedFrom(PAUSED to PLAYING, f)
+fun MediaReceiver.onPlaybackResumed(f: MediaReceiver.(Switchable) -> Unit) = onStateValueChangedFrom(PAUSED to PLAYING, f)
 
-fun MediaReceiver.onTurnedOn(f: MediaReceiver.(Switchable) -> Unit) =
-    onStateValueChangedFrom(UNKNOWN to IDLE, f)
+fun MediaReceiver.onTurnedOn(f: MediaReceiver.(Switchable) -> Unit) = onStateValueChangedFrom(UNKNOWN to IDLE, f)
 
-fun MediaReceiver.onTurnedOff(f: MediaReceiver.(Switchable) -> Unit) =
-    onStateValueChangedFrom(IDLE to OFF, f)
+fun MediaReceiver.onTurnedOff(f: MediaReceiver.(Switchable) -> Unit) = onStateValueChangedFrom(IDLE to OFF, f)

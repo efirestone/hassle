@@ -19,16 +19,17 @@ internal class ServiceStoreInitializer(
         storeServices(consumeServicesResponse(id))
     }
 
-    private suspend fun consumeServicesResponse(id: Int) =
-        session.consumeSingleMessage<ServicesResponse>(id)
+    private suspend fun consumeServicesResponse(id: Int) = session.consumeSingleMessage<ServicesResponse>(id)
 
-    private suspend fun sendServicesRequest() =
-        apiClient.send(getServicesCommand)
+    private suspend fun sendServicesRequest() = apiClient.send(getServicesCommand)
 
     private fun storeServices(servicesResponse: ServicesResponse) =
         servicesResponse.let { response ->
             when (response.success) {
-                false -> logger.e { "Could not fetch services from Home Assistant" }
+                false -> {
+                    logger.e { "Could not fetch services from Home Assistant" }
+                }
+
                 true -> {
                     response.result.forEach { (domain, services) ->
                         val serviceList = mutableListOf<String>()

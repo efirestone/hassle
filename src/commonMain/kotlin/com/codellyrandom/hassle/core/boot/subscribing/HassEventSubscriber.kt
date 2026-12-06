@@ -16,9 +16,11 @@ internal class HassEventSubscriber(
 
     suspend fun subscribe() {
         subscriptions.forEach { entry ->
-            val id = SubscribeEventsCommand(eventType = entry.key)
-                .let { command -> apiClient.send(command) }
-            session.consumeSingleMessage<ResultResponse>(id)
+            val id =
+                SubscribeEventsCommand(eventType = entry.key)
+                    .let { command -> apiClient.send(command) }
+            session
+                .consumeSingleMessage<ResultResponse>(id)
                 .takeIf { resultResponse -> resultResponse.success }
                 ?.let { logger.i { "Subscribed to event: ${entry.key}" } }
         }

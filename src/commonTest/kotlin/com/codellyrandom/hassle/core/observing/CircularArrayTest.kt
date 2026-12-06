@@ -8,7 +8,6 @@ import kotlin.test.assertFailsWith
  * From https://gist.github.com/ToxicBakery/05d3d98256aaae50bfbde04ae0c62dbd
  */
 class CircularArrayTest {
-
     @Test
     fun getSize() {
         val circularArray = CircularArray<Int>(10)

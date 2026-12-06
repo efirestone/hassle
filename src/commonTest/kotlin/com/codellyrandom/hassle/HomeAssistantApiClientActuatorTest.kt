@@ -19,21 +19,23 @@ internal class HomeAssistantApiClientActuatorTest {
         val lastUpdated: Instant,
         val friendlyName: FriendlyName,
     ) : State<String>
+
     data class ActuatorSettableState(
         val value: String,
     )
 
     @Test
-    fun `assert actuator factory creates new Actuator instance`() = withConnection {
-        val actuator =
-            Actuator<ActuatorState, ActuatorSettableState>(
-                EntityId.fromString("light.some_light"),
-                typeOf<ActuatorState>(),
-                ServiceCommandResolver { entityId, _ ->
-                    TurnOnServiceCommand(entityId)
-                },
-            )
+    fun `assert actuator factory creates new Actuator instance`() =
+        withConnection {
+            val actuator =
+                Actuator<ActuatorState, ActuatorSettableState>(
+                    EntityId.fromString("light.some_light"),
+                    typeOf<ActuatorState>(),
+                    ServiceCommandResolver { entityId, _ ->
+                        TurnOnServiceCommand(entityId)
+                    },
+                )
 
-        assertEquals(actuator.entityId, EntityId.fromString("light.some_light"))
-    }
+            assertEquals(actuator.entityId, EntityId.fromString("light.some_light"))
+        }
 }

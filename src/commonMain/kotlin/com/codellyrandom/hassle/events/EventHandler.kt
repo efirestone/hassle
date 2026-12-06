@@ -13,12 +13,18 @@ interface EventHandler<EventData> {
 internal class EventHandlerImpl<EventData>(
     private val f: EventHandlerFunction<EventData>,
     private val exceptionHandler: EventHandlerExceptionHandler,
-) : EventHandler<EventData>, Switchable {
-
+) : EventHandler<EventData>,
+    Switchable {
     private val enabled = atomic(true)
 
-    override fun enable() { enabled.getAndSet(true) }
-    override fun disable() { enabled.getAndSet(false) }
+    override fun enable() {
+        enabled.getAndSet(true)
+    }
+
+    override fun disable() {
+        enabled.getAndSet(false)
+    }
+
     override fun isEnabled(): Boolean = enabled.value
 
     override fun handle(eventData: EventData) {

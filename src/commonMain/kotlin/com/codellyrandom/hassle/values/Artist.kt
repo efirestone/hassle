@@ -9,14 +9,21 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Artist.Companion::class)
-data class Artist(val value: String) {
+data class Artist(
+    val value: String,
+) {
     override fun toString(): String = value
 
     companion object : KSerializer<Artist> {
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("Artist", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = Artist(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: Artist) = encoder.encodeString(value.value)
+
+        override fun serialize(
+            encoder: Encoder,
+            value: Artist,
+        ) = encoder.encodeString(value.value)
     }
 }
 

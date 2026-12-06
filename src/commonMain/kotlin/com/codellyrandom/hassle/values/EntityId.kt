@@ -20,8 +20,10 @@ import kotlinx.serialization.encoding.Encoder
  * @property objectId the object id of an entity
  */
 @Serializable(EntityId.Companion::class)
-data class EntityId(val domain: Domain, val objectId: ObjectId) {
-
+data class EntityId(
+    val domain: Domain,
+    val objectId: ObjectId,
+) {
     /**
      * The EntityId's string representation.
      *
@@ -31,9 +33,7 @@ data class EntityId(val domain: Domain, val objectId: ObjectId) {
     override fun toString(): String = "${domain.value}.${objectId.value}"
 
     companion object : KSerializer<EntityId> {
-
-        fun fromPair(pair: Pair<Domain, ObjectId>) =
-            fromString("${pair.first}.${pair.second}")
+        fun fromPair(pair: Pair<Domain, ObjectId>) = fromString("${pair.first}.${pair.second}")
 
         fun fromString(value: String): EntityId {
             val parts = value.split(".")
@@ -44,7 +44,12 @@ data class EntityId(val domain: Domain, val objectId: ObjectId) {
 
         override val descriptor: SerialDescriptor =
             PrimitiveSerialDescriptor("EntityId", PrimitiveKind.STRING)
+
         override fun deserialize(decoder: Decoder) = fromString(decoder.decodeString())
-        override fun serialize(encoder: Encoder, value: EntityId) = encoder.encodeString(value.toString())
+
+        override fun serialize(
+            encoder: Encoder,
+            value: EntityId,
+        ) = encoder.encodeString(value.toString())
     }
 }

@@ -122,8 +122,9 @@ internal class SetHvacPresetModeServiceCommand(
 
     constructor(target: EntityId, presetMode: PresetMode) : this(Target(target), ServiceData(presetMode))
 
-    override fun copy(id: Int?) = SetHvacPresetModeServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetHvacPresetModeServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -144,8 +145,9 @@ internal class SetTemperatureServiceCommand(
         ServiceData(temperature, hvacMode),
     )
 
-    override fun copy(id: Int?) = SetTemperatureServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetTemperatureServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 // - Cover Service Commands
@@ -166,8 +168,9 @@ internal class SetCoverPositionServiceCommand(
         ServiceData(position),
     )
 
-    override fun copy(id: Int?) = SetCoverPositionServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetCoverPositionServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -214,8 +217,9 @@ internal class TurnOnLightServiceCommand(
 
     constructor(target: EntityId, serviceData: ServiceData) : this(Target(target), serviceData)
 
-    override fun copy(id: Int?) = TurnOnLightServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        TurnOnLightServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 // - Input Service Commands
@@ -233,8 +237,9 @@ internal class SetDateTimeServiceCommand<DateType>(
 
     constructor(target: EntityId, date: DateType) : this(Target(target), ServiceData(date))
 
-    override fun copy(id: Int?) = SetDateTimeServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetDateTimeServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -250,8 +255,9 @@ internal class SelectOptionServiceCommand(
 
     constructor(target: EntityId, option: Option) : this(Target(target), ServiceData(option))
 
-    override fun copy(id: Int?) = SelectOptionServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SelectOptionServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -295,8 +301,9 @@ internal class PlayMediaServiceCommand(
         ServiceData(mediaContentType, mediaContentId),
     )
 
-    override fun copy(id: Int?) = PlayMediaServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        PlayMediaServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -322,8 +329,9 @@ internal class MuteVolumeServiceCommand(
 
     constructor(target: EntityId, isMuted: Mute) : this(Target(target), ServiceData(isMuted))
 
-    override fun copy(id: Int?) = MuteVolumeServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        MuteVolumeServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -340,8 +348,9 @@ internal class SetVolumeServiceCommand(
 
     constructor(target: EntityId, volumeLevel: VolumeLevel) : this(Target(target), ServiceData(volumeLevel))
 
-    override fun copy(id: Int?) = SetVolumeServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetVolumeServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -358,8 +367,9 @@ internal class SetSeekPositionServiceCommand(
 
     constructor(target: EntityId, seekPosition: MediaPosition) : this(Target(target), ServiceData(seekPosition))
 
-    override fun copy(id: Int?) = SetSeekPositionServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetSeekPositionServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -375,8 +385,9 @@ internal class SetMediaSourceServiceCommand(
 
     constructor(target: EntityId, source: MediaSource) : this(Target(target), ServiceData(source))
 
-    override fun copy(id: Int?) = SetMediaSourceServiceCommand(target = target, serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SetMediaSourceServiceCommand(target = target, serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -403,8 +414,9 @@ internal class CreatePersistentNotificationServiceCommand(
         val notificationId: String?,
     )
 
-    override fun copy(id: Int?) = CreatePersistentNotificationServiceCommand(serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        CreatePersistentNotificationServiceCommand(serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -418,8 +430,9 @@ internal class DismissPersistentNotificationServiceCommand(
         val notificationId: String,
     )
 
-    override fun copy(id: Int?) = DismissPersistentNotificationServiceCommand(serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        DismissPersistentNotificationServiceCommand(serviceData = serviceData)
+            .also { it.id = id }
 }
 
 @Serializable
@@ -433,8 +446,9 @@ internal class MarkReadPersistentNotificationServiceCommand(
         val notificationId: String,
     )
 
-    override fun copy(id: Int?) = MarkReadPersistentNotificationServiceCommand(serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        MarkReadPersistentNotificationServiceCommand(serviceData = serviceData)
+            .also { it.id = id }
 }
 
 // - Remote Notification Service Commands
@@ -460,6 +474,7 @@ internal class SendNotificationServiceCommand(
         this.service = Service.fromDevice(device)
     }
 
-    override fun copy(id: Int?) = SendNotificationServiceCommand(serviceData = serviceData)
-        .also { it.id = id }
+    override fun copy(id: Int?) =
+        SendNotificationServiceCommand(serviceData = serviceData)
+            .also { it.id = id }
 }

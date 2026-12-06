@@ -31,4 +31,5 @@ class LuminanceState(
 ) : State<Double>
 
 fun LuminanceSensor.isBrighterThan(value: Double) = state.value > value
+
 fun LuminanceSensor.isDarkerThan(value: Double) = state.value < value

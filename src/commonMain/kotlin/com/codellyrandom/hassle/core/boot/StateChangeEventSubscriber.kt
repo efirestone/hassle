@@ -11,7 +11,6 @@ internal class StateChangeEventSubscriber(
     private val apiClient: HomeAssistantApiClientImpl,
     private val session: WebSocketSession,
 ) {
-
     private val logger = Logger
 
     suspend fun subscribe() {
@@ -26,9 +25,7 @@ internal class StateChangeEventSubscriber(
 
     private val subscribeEventsCommand = SubscribeEventsCommand(eventType = EventType("state_changed"))
 
-    private suspend fun sendEventListenerRequest() =
-        apiClient.send(subscribeEventsCommand)
+    private suspend fun sendEventListenerRequest() = apiClient.send(subscribeEventsCommand)
 
-    private suspend fun consumeResultResponse(id: Int) =
-        session.consumeSingleMessage<ResultResponse>(id)
+    private suspend fun consumeResultResponse(id: Int) = session.consumeSingleMessage<ResultResponse>(id)
 }
