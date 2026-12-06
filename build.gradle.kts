@@ -1,4 +1,3 @@
-import org.jetbrains.dokka.gradle.DokkaTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import javax.xml.parsers.DocumentBuilderFactory
 
@@ -8,11 +7,11 @@ val ktorVersion = property("ktorVersion") as String
 plugins {
     kotlin("multiplatform") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
-    id("com.vanniktech.maven.publish") version "0.25.3"
+    id("com.vanniktech.maven.publish") version "0.37.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    id("org.jetbrains.dokka") version "1.8.20"
+    id("org.jetbrains.dokka") version "2.3.0"
 }
 
 java.sourceCompatibility = JavaVersion.VERSION_1_8
@@ -71,17 +70,6 @@ kotlin {
             }
         }
     }
-}
-
-tasks.create<Delete>("cleanDokka") {
-    delete =
-        setOf(
-            layout.buildDirectory.dir("dokka"),
-        )
-}
-
-tasks.withType<DokkaTask>().configureEach {
-    dependsOn("cleanDokka")
 }
 
 // Taken from https://bitspittle.dev/blog/2022/koverbadge
