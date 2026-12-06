@@ -9,7 +9,7 @@ plugins {
     kotlin("multiplatform") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
     id("com.vanniktech.maven.publish") version "0.25.3"
-    id("io.gitlab.arturbosch.detekt") version "1.23.0"
+    id("io.gitlab.arturbosch.detekt") version "1.23.8"
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
     id("org.jlleitschuh.gradle.ktlint") version "11.5.0"
     id("org.jetbrains.dokka") version "1.8.20"
@@ -46,12 +46,12 @@ kotlin {
                 implementation("io.ktor:ktor-client-core:$ktorVersion")
                 implementation("io.ktor:ktor-client-websockets:$ktorVersion")
                 implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
-                implementation("org.jetbrains.kotlinx:atomicfu:0.22.0")
-                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.1")
-                implementation("org.slf4j:slf4j-simple:2.0.7")
+                implementation("org.jetbrains.kotlinx:atomicfu:0.33.0")
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+                implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+                implementation("org.slf4j:slf4j-simple:2.0.20")
                 api("co.touchlab:kermit:$kermitVersion")
-                api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
+                api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
             }
         }
         commonTest {
