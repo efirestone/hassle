@@ -7,7 +7,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
+        with:
+          # commitsar needs the full history to find the commits in this PR.
+          fetch-depth: 0
 
       - name: Verify Conventional Commit format
         uses: docker://aevea/commitsar:latest
@@ -17,7 +20,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
 
       - name: Set Java Version
         uses: actions/setup-java@v6
