@@ -9,9 +9,9 @@ import com.codellyrandom.hassle.extending.entities.SwitchableSettableState
 import com.codellyrandom.hassle.extending.entities.SwitchableValue
 import com.codellyrandom.hassle.extending.entities.mapSwitchable
 import com.codellyrandom.hassle.values.*
-import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 typealias Switch<S> = Actuator<S, SwitchableSettableState>
 typealias PowerSwitch = Actuator<PowerSwitchState, SwitchableSettableState>

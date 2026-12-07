@@ -1,11 +1,11 @@
 package com.codellyrandom.hassle.core
 
 import com.codellyrandom.hassle.values.EntityId
-import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlin.time.Instant
 
 @Serializable
 internal data class ResolverResponse(

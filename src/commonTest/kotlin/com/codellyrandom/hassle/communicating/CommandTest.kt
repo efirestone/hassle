@@ -4,11 +4,11 @@ import com.codellyrandom.hassle.Command
 import com.codellyrandom.hassle.core.mapping.ObjectMapper
 import com.codellyrandom.hassle.values.*
 import kotlinx.coroutines.runBlocking
-import kotlinx.datetime.Instant
 import kotlin.reflect.KClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.fail
+import kotlin.time.Instant
 
 class CommandTest {
     @Test

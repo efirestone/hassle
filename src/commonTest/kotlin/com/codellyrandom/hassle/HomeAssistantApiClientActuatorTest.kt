@@ -6,10 +6,10 @@ import com.codellyrandom.hassle.entities.State
 import com.codellyrandom.hassle.values.EntityId
 import com.codellyrandom.hassle.values.FriendlyName
 import com.codellyrandom.hassle.values.UserId
-import kotlinx.datetime.Instant
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.time.Instant
 
 internal class HomeAssistantApiClientActuatorTest {
     class ActuatorState(

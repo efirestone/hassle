@@ -7,12 +7,12 @@ import com.codellyrandom.hassle.extending.entities.sensors.*
 import com.codellyrandom.hassle.extending.entities.sensors.binary.MotionSensorState
 import com.codellyrandom.hassle.values.*
 import com.codellyrandom.hassle.withConnection
-import kotlinx.datetime.Instant
 import kotlinx.serialization.json.JsonObject
 import kotlin.reflect.typeOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.time.Instant
 
 internal class SensorTest {
     @Test
