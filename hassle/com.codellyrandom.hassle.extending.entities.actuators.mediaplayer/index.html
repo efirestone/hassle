@@ -1,527 +1,597 @@
-<html>
-  <head>
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
     <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
     <title>com.codellyrandom.hassle.extending.entities.actuators.mediaplayer</title>
-<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>    <script>const storage = localStorage.getItem("dokka-dark-mode")
-const savedDarkMode = storage ? JSON.parse(storage) : false
-if(savedDarkMode === true){
-    document.getElementsByTagName("html")[0].classList.add("theme-dark")
-}</script>
-<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script><link href="../../styles/style.css" rel="Stylesheet"><link href="../../styles/jetbrains-mono.css" rel="Stylesheet"><link href="../../styles/main.css" rel="Stylesheet"><link href="../../styles/prism.css" rel="Stylesheet"><link href="../../styles/logo-styles.css" rel="Stylesheet"><script type="text/javascript" src="../../scripts/clipboard.js" async="async"></script><script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script><script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script><script type="text/javascript" src="../../scripts/main.js" defer="defer"></script><script type="text/javascript" src="../../scripts/prism.js" async="async"></script>  </head>
-  <body>
-    <div class="navigation-wrapper" id="navigation-wrapper">
-      <div id="leftToggler"><span class="icon-toggler"></span></div>
-      <div class="library-name"><a href="../../index.html">hassle</a></div>
-      <div>0.1.14</div>
-      <div class="pull-right d-flex"><button id="theme-toggle-button"><span id="theme-toggle"></span></button>
-        <div id="searchBar"></div>
-      </div>
-    </div>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    hassle
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+0.3.0        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
+                        data-filter=":/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":/commonMain"
+                                       data-filter=":/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
     <div id="container">
-      <div id="leftColumn">
-        <div id="sideMenu"></div>
-      </div>
-      <div id="main">
-        <div class="main-content" id="content" pageIds="hassle::com.codellyrandom.hassle.extending.entities.actuators.mediaplayer////PointingToDeclaration//788909594">
-          <div class="breadcrumbs"><a href="../../index.html">hassle</a>/<a href="index.html">com.codellyrandom.hassle.extending.entities.actuators.mediaplayer</a></div>
-          <div class="cover ">
-            <h1 class="cover"><span><span>Package</span></span> <span>com.</span><wbr></wbr><span>codellyrandom.</span><wbr></wbr><span>hassle.</span><wbr></wbr><span>extending.</span><wbr></wbr><span>entities.</span><wbr></wbr><span>actuators.</span><wbr></wbr><span><span>mediaplayer</span></span></h1>
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    hassle
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageIds="hassle::com.codellyrandom.hassle.extending.entities.actuators.mediaplayer////PointingToDeclaration//1558683979">
+  <div class="breadcrumbs"><a href="../../index.html">hassle</a><span class="delimiter">/</span><span class="current">com.codellyrandom.hassle.extending.entities.actuators.mediaplayer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1927263%2FClasslikes%2F1558683979" anchor-label="MediaPlayer" id="-1927263%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-player/index.html"><span>Media</span><wbr></wbr><span><span>Player</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1927263%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="-media-player/index.html">MediaPlayer</a><span class="token operator">&lt;</span><a href="-media-player/index.html">S</a><span class="token punctuation">, </span><a href="-media-player/index.html">A</a><span class="token operator">&gt;</span><span class="token operator"> = </span><a href="../com.codellyrandom.hassle.entities.devices/-actuator/index.html">Actuator</a><span class="token operator">&lt;</span><a href="-media-player/index.html">S</a><span class="token punctuation">, </span><a href="-media-player/index.html">A</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="tabbedcontent">
-            <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="Types">Types</button><button class="section-tab" data-togglable="Functions">Functions</button><button class="section-tab" data-togglable="Properties">Properties</button></div>
-            <div class="tabs-section-body">
-              <h2 class="">Types</h2>
-              <div class="table" data-togglable="Types"><a data-name="-1927263%2FClasslikes%2F788909594" anchor-label="MediaPlayer" id="-1927263%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="index.html#-1927263%2FClasslikes%2F788909594"><span>Media</span><wbr></wbr><span><span>Player</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1927263%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="index.html#-1927263%2FClasslikes%2F788909594">MediaPlayer</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="index.html#-1927263%2FClasslikes%2F788909594">S</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="index.html#-1927263%2FClasslikes%2F788909594">A</a><span class="token operator">&gt;</span><span class="token operator"> = </span><a href="../com.codellyrandom.hassle.entities.devices/-actuator/index.html">Actuator</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="index.html#-1927263%2FClasslikes%2F788909594">S</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="index.html#-1927263%2FClasslikes%2F788909594">A</a><span class="token operator">&gt;</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1714410477%2FClasslikes%2F788909594" anchor-label="MediaReceiver" id="-1714410477%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="index.html#-1714410477%2FClasslikes%2F788909594"><span>Media</span><wbr></wbr><span><span>Receiver</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1714410477%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token operator"> = </span><a href="index.html#-1927263%2FClasslikes%2F788909594">MediaPlayer</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-media-receiver-state/index.html">MediaReceiverState</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="-media-receiver-attributes/index.html">MediaReceiverAttributes</a><span class="token operator">&gt;</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1011185660%2FClasslikes%2F788909594" anchor-label="MediaReceiverAttributes" id="1011185660%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-media-receiver-attributes/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span><span>Attributes</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1011185660%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-media-receiver-attributes/index.html">MediaReceiverAttributes</a><span class="token punctuation">(</span>mediaContentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaTitle<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-title/index.html">MediaTitle</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaArtist<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-artist/index.html">Artist</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaAlbumName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-album-name/index.html">AlbumName</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaContentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaDuration<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-duration/index.html">MediaDuration</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaPositionUpdatedAt<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token operator">?</span><span class="token punctuation">, </span>appId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-app-id/index.html">AppId</a><span class="token operator">?</span><span class="token punctuation">, </span>appName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-app-name/index.html">AppName</a><span class="token operator">?</span><span class="token punctuation">, </span>entityPicture<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-entity-picture/index.html">EntityPicture</a><span class="token operator">?</span><span class="token punctuation">, </span>userId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-user-id/index.html">UserId</a><span class="token operator">?</span><span class="token punctuation">, </span>friendlyName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-friendly-name/index.html">FriendlyName</a><span class="token punctuation">, </span>lastChanged<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">, </span>lastUpdated<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-attributes/index.html">Attributes</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-840615362%2FClasslikes%2F788909594" anchor-label="MediaReceiverState" id="-840615362%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-media-receiver-state/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span><span>State</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-840615362%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-media-receiver-state/index.html">MediaReceiverState</a><span class="token punctuation">(</span>value<span class="token operator">: </span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token punctuation">, </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token punctuation">, </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token punctuation">, </span>mediaPosition<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-position/index.html">MediaPosition</a><span class="token operator">?</span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-state/index.html">State</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token operator">&gt; </span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1886536173%2FClasslikes%2F788909594" anchor-label="MediaReceiverStateValue" id="-1886536173%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-media-receiver-state-value/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span>State</span><wbr></wbr><span><span>Value</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1886536173%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a> : <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token operator">&gt; </span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1346770422%2FClasslikes%2F788909594" anchor-label="Television" id="-1346770422%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="index.html#-1346770422%2FClasslikes%2F788909594"><span><span>Television</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1346770422%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token operator"> = </span><a href="index.html#-1927263%2FClasslikes%2F788909594">MediaPlayer</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="-television-state/index.html">TelevisionState</a><span class="token punctuation">, </span><span class="token keyword"></span><a href="-television-attributes/index.html">TelevisionAttributes</a><span class="token operator">&gt;</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1133473075%2FClasslikes%2F788909594" anchor-label="TelevisionAttributes" id="1133473075%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-television-attributes/index.html"><span>Television</span><wbr></wbr><span><span>Attributes</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1133473075%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-television-attributes/index.html">TelevisionAttributes</a><span class="token punctuation">(</span>mediaContentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a><span class="token punctuation">, </span>mediaTitle<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-title/index.html">MediaTitle</a><span class="token punctuation">, </span>mediaContentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token punctuation">, </span>userId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-user-id/index.html">UserId</a><span class="token operator">?</span><span class="token punctuation">, </span>friendlyName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-friendly-name/index.html">FriendlyName</a><span class="token punctuation">, </span>lastChanged<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">, </span>lastUpdated<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-attributes/index.html">Attributes</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="721854119%2FClasslikes%2F788909594" anchor-label="TelevisionState" id="721854119%2FClasslikes%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-television-state/index.html"><span>Television</span><wbr></wbr><span><span>State</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="721854119%2FClasslikes%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-television-state/index.html">TelevisionState</a><span class="token punctuation">(</span>value<span class="token operator">: </span><a href="../com.codellyrandom.hassle.extending.entities/-switchable-value/index.html">SwitchableValue</a><span class="token punctuation">, </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token punctuation">, </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token punctuation">, </span>source<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-source/index.html">MediaSource</a><span class="token operator">?</span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-state/index.html">State</a><span class="token operator">&lt;</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.extending.entities/-switchable-value/index.html">SwitchableValue</a><span class="token operator">&gt; </span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+<a data-name="-1714410477%2FClasslikes%2F1558683979" anchor-label="MediaReceiver" id="-1714410477%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-receiver/index.html"><span>Media</span><wbr></wbr><span><span>Receiver</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1714410477%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token operator"> = </span><a href="-media-player/index.html">MediaPlayer</a><span class="token operator">&lt;</span><a href="-media-receiver-state/index.html">MediaReceiverState</a><span class="token punctuation">, </span><a href="-media-receiver-settable-state/index.html">MediaReceiverSettableState</a><span class="token operator">&gt;</span></div></div></div>
                 </div>
               </div>
-              <h2 class="">Functions</h2>
-              <div class="table" data-togglable="Functions"><a data-name="550433344%2FFunctions%2F788909594" anchor-label="MediaReceiver" id="550433344%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-media-receiver.html"><span>Media</span><wbr></wbr><span><span>Receiver</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="550433344%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-media-receiver.html"><span class="token function">MediaReceiver</span></a><span class="token punctuation">(</span>entityId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-entity-id/index.html">EntityId</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-media-receiver.html"><span class="token function">MediaReceiver</span></a><span class="token punctuation">(</span>objectId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-object-id/index.html">ObjectId</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-488701076%2FFunctions%2F788909594" anchor-label="muteVolume" id="-488701076%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="mute-volume.html"><span>mute</span><wbr></wbr><span><span>Volume</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-488701076%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="mute-volume.html"><span class="token function">muteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="mute-volume.html"><span class="token function">muteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1659208374%2FFunctions%2F788909594" anchor-label="onPlaybackPaused" id="-1659208374%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-playback-paused.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Paused</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1659208374%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-paused.html"><span class="token function">onPlaybackPaused</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1811892393%2FFunctions%2F788909594" anchor-label="onPlaybackResumed" id="1811892393%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-playback-resumed.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Resumed</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1811892393%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-resumed.html"><span class="token function">onPlaybackResumed</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-62844353%2FFunctions%2F788909594" anchor-label="onPlaybackStarted" id="-62844353%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-playback-started.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Started</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-62844353%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-started.html"><span class="token function">onPlaybackStarted</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-772969357%2FFunctions%2F788909594" anchor-label="onPlaybackStopped" id="-772969357%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-playback-stopped.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Stopped</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-772969357%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-stopped.html"><span class="token function">onPlaybackStopped</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1350774456%2FFunctions%2F788909594" anchor-label="onTurnedOff" id="-1350774456%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-turned-off.html"><span>on</span><wbr></wbr><span>Turned</span><wbr></wbr><span><span>Off</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1350774456%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-turned-off.html"><span class="token function">onTurnedOff</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="on-turned-off.html"><span class="token function">onTurnedOff</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-313921888%2FFunctions%2F788909594" anchor-label="onTurnedOn" id="-313921888%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="on-turned-on.html"><span>on</span><wbr></wbr><span>Turned</span><wbr></wbr><span><span>On</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-313921888%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="on-turned-on.html"><span class="token function">onTurnedOn</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="on-turned-on.html"><span class="token function">onTurnedOn</span></a><span class="token punctuation">(</span>f<span class="token operator">: </span><span class="token keyword"></span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token keyword"></span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span class="token keyword"></span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1552564014%2FFunctions%2F788909594" anchor-label="pause" id="1552564014%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="pause.html"><span><span>pause</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1552564014%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="pause.html"><span class="token function">pause</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-2136547534%2FFunctions%2F788909594" anchor-label="play" id="-2136547534%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="play.html"><span><span>play</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2136547534%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="play.html"><span class="token function">play</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="play.html"><span class="token function">play</span></a><span class="token punctuation">(</span>contentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token punctuation">, </span>contentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int/index.html">Int</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1314004666%2FFunctions%2F788909594" anchor-label="setSource" id="1314004666%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="set-source.html"><span>set</span><wbr></wbr><span><span>Source</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1314004666%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="set-source.html"><span class="token function">setSource</span></a><span class="token punctuation">(</span>source<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-source/index.html">MediaSource</a><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-1917220284%2FFunctions%2F788909594" anchor-label="setVolumeTo" id="-1917220284%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="set-volume-to.html"><span>set</span><wbr></wbr><span>Volume</span><wbr></wbr><span><span>To</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1917220284%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="set-volume-to.html"><span class="token function">setVolumeTo</span></a><span class="token punctuation">(</span>level<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="set-volume-to.html"><span class="token function">setVolumeTo</span></a><span class="token punctuation">(</span>level<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-106092533%2FFunctions%2F788909594" anchor-label="Television" id="-106092533%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="-television.html"><span><span>Television</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-106092533%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-television.html"><span class="token function">Television</span></a><span class="token punctuation">(</span>objectId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-object-id/index.html">ObjectId</a><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-349544182%2FFunctions%2F788909594" anchor-label="turnOff" id="-349544182%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="turn-off.html"><span>turn</span><wbr></wbr><span><span>Off</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-349544182%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="turn-off.html"><span class="token function">turnOff</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="turn-off.html"><span class="token function">turnOff</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1720547994%2FFunctions%2F788909594" anchor-label="turnOn" id="1720547994%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="turn-on.html"><span>turn</span><wbr></wbr><span><span>On</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1720547994%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="turn-on.html"><span class="token function">turnOn</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="turn-on.html"><span class="token function">turnOn</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-2054163974%2FFunctions%2F788909594" anchor-label="unMuteVolume" id="-2054163974%2FFunctions%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="un-mute-volume.html"><span>un</span><wbr></wbr><span>Mute</span><wbr></wbr><span><span>Volume</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2054163974%2FFunctions%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="un-mute-volume.html"><span class="token function">unMuteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="un-mute-volume.html"><span class="token function">unMuteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+            </div>
+          </div>
+<a data-name="-147070966%2FClasslikes%2F1558683979" anchor-label="MediaReceiverSettableState" id="-147070966%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-receiver-settable-state/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span>Settable</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-147070966%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-media-receiver-settable-state/index.html">MediaReceiverSettableState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaPosition<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-position/index.html">MediaPosition</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
-              <h2 class="">Properties</h2>
-              <div class="table" data-togglable="Properties"><a data-name="-2111649326%2FProperties%2F788909594" anchor-label="isIdle" id="-2111649326%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-idle.html">isIdle</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2111649326%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="-2111649326%2FProperties%2F788909594" anchor-label="isIdle" id="-2111649326%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="is-idle.html">isIdle</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+            </div>
+          </div>
+<a data-name="-840615362%2FClasslikes%2F1558683979" anchor-label="MediaReceiverState" id="-840615362%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-receiver-state/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-840615362%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span></div></div><span class="token keyword">class </span><a href="-media-receiver-state/index.html">MediaReceiverState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaPosition<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-position/index.html">MediaPosition</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaContentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaTitle<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-title/index.html">MediaTitle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaArtist<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-artist/index.html">Artist</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaAlbumName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-album-name/index.html">AlbumName</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaContentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaDuration<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-duration/index.html">MediaDuration</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaPositionUpdatedAt<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>appId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-app-id/index.html">AppId</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>appName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-app-name/index.html">AppName</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>entityPicture<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-entity-picture/index.html">EntityPicture</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>userId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-user-id/index.html">UserId</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>friendlyName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-friendly-name/index.html">FriendlyName</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lastChanged<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lastUpdated<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span></span></span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-state/index.html">State</a><span class="token operator">&lt;</span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token operator">&gt; </span></div></div></div>
                 </div>
-<a data-name="-1696769823%2FProperties%2F788909594" anchor-label="isMuted" id="-1696769823%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-muted.html">isMuted</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1696769823%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="-1696769823%2FProperties%2F788909594" anchor-label="isMuted" id="-1696769823%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="is-muted.html">isMuted</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1886536173%2FClasslikes%2F1558683979" anchor-label="MediaReceiverStateValue" id="-1886536173%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-receiver-state-value/index.html"><span>Media</span><wbr></wbr><span>Receiver</span><wbr></wbr><span>State</span><wbr></wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1886536173%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span></div></div><span class="token keyword">enum class </span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-media-receiver-state-value/index.html">MediaReceiverStateValue</a><span class="token operator">&gt; </span></div></div></div>
                 </div>
-<a data-name="960916447%2FProperties%2F788909594" anchor-label="isOff" id="960916447%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-off.html">isOff</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="960916447%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="960916447%2FProperties%2F788909594" anchor-label="isOff" id="960916447%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="is-off.html">isOff</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1346770422%2FClasslikes%2F1558683979" anchor-label="Television" id="-1346770422%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-television/index.html"><span><span>Television</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1346770422%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="-television/index.html">Television</a><span class="token operator"> = </span><a href="-media-player/index.html">MediaPlayer</a><span class="token operator">&lt;</span><a href="-television-state/index.html">TelevisionState</a><span class="token punctuation">, </span><a href="-television-settable-state/index.html">TelevisionSettableState</a><span class="token operator">&gt;</span></div></div></div>
                 </div>
-<a data-name="-2069247907%2FProperties%2F788909594" anchor-label="isOff" id="-2069247907%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-off.html">isOff</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2069247907%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="-2069247907%2FProperties%2F788909594" anchor-label="isOff" id="-2069247907%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="is-off.html">isOff</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </div>
+<a data-name="785042291%2FClasslikes%2F1558683979" anchor-label="TelevisionSettableState" id="785042291%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-television-settable-state/index.html"><span>Television</span><wbr></wbr><span>Settable</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="785042291%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-television-settable-state/index.html">TelevisionSettableState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="../com.codellyrandom.hassle.extending.entities/-switchable-value/index.html">SwitchableValue</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>source<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-source/index.html">MediaSource</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
-<a data-name="1376047079%2FProperties%2F788909594" anchor-label="isOn" id="1376047079%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-on.html">isOn</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1376047079%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="1376047079%2FProperties%2F788909594" anchor-label="isOn" id="1376047079%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="is-on.html">isOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="350605925%2FProperties%2F788909594" anchor-label="isOn" id="350605925%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-on.html">isOn</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="350605925%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="350605925%2FProperties%2F788909594" anchor-label="isOn" id="350605925%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1346770422%2FClasslikes%2F788909594">Television</a><span class="token punctuation">.</span><a href="is-on.html">isOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="-2062733000%2FProperties%2F788909594" anchor-label="isPaused" id="-2062733000%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-paused.html">isPaused</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2062733000%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="-2062733000%2FProperties%2F788909594" anchor-label="isPaused" id="-2062733000%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="is-paused.html">isPaused</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-<a data-name="1984646080%2FProperties%2F788909594" anchor-label="isPlaying" id="1984646080%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a>
-                <div class="table-row" data-filterable-current=":dokkaHtml/commonMain" data-filterable-set=":dokkaHtml/commonMain">
-                  <div class="main-subrow keyValue ">
-                    <div class=""><span class="inline-flex">
-                        <div><a href="is-playing.html">isPlaying</a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1984646080%2FProperties%2F788909594"></span>
-                          <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                        </span></span></div>
-                    <div>
-                      <div class="title">
-                        <div class="platform-hinted " data-platform-hinted="data-platform-hinted" data-togglable="Properties"><div class="content sourceset-depenent-content" data-active="" data-togglable=":dokkaHtml/commonMain"><a data-name="1984646080%2FProperties%2F788909594" anchor-label="isPlaying" id="1984646080%2FProperties%2F788909594" data-filterable-set=":dokkaHtml/commonMain"></a><div class="symbol monospace"><span class="token keyword"></span><span class="token keyword">val </span><a href="index.html#-1714410477%2FClasslikes%2F788909594">MediaReceiver</a><span class="token punctuation">.</span><a href="is-playing.html">isPlaying</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/index.html">Boolean</a><span class="top-right-position"><span class="copy-icon"></span><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div></span></div></div></div>
-                      </div>
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </div>
+<a data-name="721854119%2FClasslikes%2F1558683979" anchor-label="TelevisionState" id="721854119%2FClasslikes%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-television-state/index.html"><span>Television</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="721854119%2FClasslikes%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="kotlinx.serialization/Serializable///PointingToDeclaration/"><span class="token annotation builtin">Serializable</span></span></div></div><span class="token keyword">class </span><a href="-television-state/index.html">TelevisionState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="../com.codellyrandom.hassle.extending.entities/-switchable-value/index.html">SwitchableValue</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>volumeLevel<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>isVolumeMuted<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-mute/index.html">Mute</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>source<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-source/index.html">MediaSource</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaContentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaTitle<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-title/index.html">MediaTitle</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mediaContentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>userId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-user-id/index.html">UserId</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>friendlyName<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-friendly-name/index.html">FriendlyName</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lastChanged<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>lastUpdated<span class="token operator">: </span><span data-unresolved-link="kotlinx.datetime/Instant///PointingToDeclaration/">Instant</span></span></span><span class="token punctuation">)</span> : <a href="../com.codellyrandom.hassle.entities/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../com.codellyrandom.hassle.extending.entities/-switchable-value/index.html">SwitchableValue</a><span class="token operator">&gt; </span></div></div></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="footer"><span class="go-to-top-icon"><a href="#content" id="go-to-top-link"></a></span><span>© 2022 Copyright</span><span class="pull-right"><span>Generated by </span><a href="https://github.com/Kotlin/dokka"><span>dokka</span><span class="padded-icon"></span></a></span></div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-2008362968%2FProperties%2F1558683979" anchor-label="isIdle" id="-2008362968%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-idle.html"><span>is</span><wbr></wbr><span><span>Idle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2008362968%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="is-idle.html">isIdle</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1046000313%2FProperties%2F1558683979" anchor-label="isMuted" id="1046000313%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-muted.html"><span>is</span><wbr></wbr><span><span>Muted</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1046000313%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="is-muted.html">isMuted</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="496595820%2FProperties%2F1558683979" anchor-label="isOff" id="496595820%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-off.html"><span>is</span><wbr></wbr><span><span>Off</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="496595820%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="is-off.html">isOff</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="symbol monospace"><span class="token keyword">val </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="is-off.html">isOff</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1031678162%2FProperties%2F1558683979" anchor-label="isOn" id="-1031678162%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-on.html"><span>is</span><wbr></wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1031678162%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="is-on.html">isOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="symbol monospace"><span class="token keyword">val </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="is-on.html">isOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-736008446%2FProperties%2F1558683979" anchor-label="isPaused" id="-736008446%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-paused.html"><span>is</span><wbr></wbr><span><span>Paused</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-736008446%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="is-paused.html">isPaused</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2117263226%2FProperties%2F1558683979" anchor-label="isPlaying" id="2117263226%2FProperties%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-playing.html"><span>is</span><wbr></wbr><span><span>Playing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2117263226%2FProperties%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="is-playing.html">isPlaying</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="550433344%2FFunctions%2F1558683979" anchor-label="MediaReceiver" id="550433344%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-media-receiver.html"><span>Media</span><wbr></wbr><span><span>Receiver</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="550433344%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-media-receiver.html"><span class="token function">MediaReceiver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">entityId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-entity-id/index.html">EntityId</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-media-receiver.html"><span class="token function">MediaReceiver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">objectId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-object-id/index.html">ObjectId</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2106975406%2FFunctions%2F1558683979" anchor-label="muteVolume" id="2106975406%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="mute-volume.html"><span>mute</span><wbr></wbr><span><span>Volume</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2106975406%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="mute-volume.html"><span class="token function">muteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="mute-volume.html"><span class="token function">muteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="156598490%2FFunctions%2F1558683979" anchor-label="onPlaybackPaused" id="156598490%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-playback-paused.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Paused</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="156598490%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-paused.html"><span class="token function">onPlaybackPaused</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1336281337%2FFunctions%2F1558683979" anchor-label="onPlaybackResumed" id="1336281337%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-playback-resumed.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Resumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1336281337%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-resumed.html"><span class="token function">onPlaybackResumed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1366046193%2FFunctions%2F1558683979" anchor-label="onPlaybackStarted" id="-1366046193%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-playback-started.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Started</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1366046193%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-started.html"><span class="token function">onPlaybackStarted</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1121496387%2FFunctions%2F1558683979" anchor-label="onPlaybackStopped" id="1121496387%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-playback-stopped.html"><span>on</span><wbr></wbr><span>Playback</span><wbr></wbr><span><span>Stopped</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1121496387%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-playback-stopped.html"><span class="token function">onPlaybackStopped</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-938120308%2FFunctions%2F1558683979" anchor-label="onTurnedOff" id="-938120308%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-turned-off.html"><span>on</span><wbr></wbr><span>Turned</span><wbr></wbr><span><span>Off</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-938120308%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-turned-off.html"><span class="token function">onTurnedOff</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="on-turned-off.html"><span class="token function">onTurnedOff</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1345305476%2FFunctions%2F1558683979" anchor-label="onTurnedOn" id="1345305476%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-turned-on.html"><span>on</span><wbr></wbr><span>Turned</span><wbr></wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1345305476%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="on-turned-on.html"><span class="token function">onTurnedOn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="on-turned-on.html"><span class="token function">onTurnedOn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">f<span class="token operator">: </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../com.codellyrandom.hassle.observability/-switchable/index.html">Switchable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1977421132%2FFunctions%2F1558683979" anchor-label="pause" id="1977421132%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pause.html"><span><span>pause</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1977421132%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="pause.html"><span class="token function">pause</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1299691182%2FFunctions%2F1558683979" anchor-label="play" id="-1299691182%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="play.html"><span><span>play</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1299691182%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="play.html"><span class="token function">play</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="play.html"><span class="token function">play</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">contentType<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-type/index.html">MediaContentType</a><span class="token punctuation">, </span></span><span class="parameter ">contentId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-content-id/index.html">MediaContentId</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="669410794%2FFunctions%2F1558683979" anchor-label="setSource" id="669410794%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-source.html"><span>set</span><wbr></wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="669410794%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="set-source.html"><span class="token function">setSource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">source<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-media-source/index.html">MediaSource</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="532145194%2FFunctions%2F1558683979" anchor-label="setVolumeTo" id="532145194%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-volume-to.html"><span>set</span><wbr></wbr><span>Volume</span><wbr></wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="532145194%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="set-volume-to.html"><span class="token function">setVolumeTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">level<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="set-volume-to.html"><span class="token function">setVolumeTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">level<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-volume-level/index.html">VolumeLevel</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-106092533%2FFunctions%2F1558683979" anchor-label="Television" id="-106092533%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-television.html"><span><span>Television</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-106092533%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../com.codellyrandom.hassle/-home-assistant-api-client/index.html">HomeAssistantApiClient</a><span class="token punctuation">.</span><a href="-television.html"><span class="token function">Television</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">objectId<span class="token operator">: </span><a href="../com.codellyrandom.hassle.values/-object-id/index.html">ObjectId</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-television/index.html">Television</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1095726598%2FFunctions%2F1558683979" anchor-label="turnOff" id="1095726598%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="turn-off.html"><span>turn</span><wbr></wbr><span><span>Off</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1095726598%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="turn-off.html"><span class="token function">turnOff</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="turn-off.html"><span class="token function">turnOff</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="443243086%2FFunctions%2F1558683979" anchor-label="turnOn" id="443243086%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="turn-on.html"><span>turn</span><wbr></wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="443243086%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="turn-on.html"><span class="token function">turnOn</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="turn-on.html"><span class="token function">turnOn</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1109994546%2FFunctions%2F1558683979" anchor-label="unMuteVolume" id="-1109994546%2FFunctions%2F1558683979" data-filterable-set=":/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/commonMain" data-filterable-set=":/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="un-mute-volume.html"><span>un</span><wbr></wbr><span>Mute</span><wbr></wbr><span><span>Volume</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1109994546%2FFunctions%2F1558683979"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-media-receiver/index.html">MediaReceiver</a><span class="token punctuation">.</span><a href="un-mute-volume.html"><span class="token function">unMuteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-television/index.html">Television</a><span class="token punctuation">.</span><a href="un-mute-volume.html"><span class="token function">unMuteVolume</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </body>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
 </html>
-

@@ -1,1 +1,1 @@
-sourceset_dependencies='{":dokkaHtml/commonMain":[],":dokkaHtml/jvmMain":[":dokkaHtml/commonMain"],":dokkaHtml/nativeMain":[":dokkaHtml/commonMain"]}'
+sourceset_dependencies='{":/appleMain":[":/nativeMain"],":/commonMain":[],":/jvmMain":[":/commonMain"],":/linuxArm64Main":[":/linuxMain"],":/linuxMain":[":/nativeMain"],":/linuxX64Main":[":/linuxMain"],":/macosArm64Main":[":/macosMain"],":/macosMain":[":/appleMain"],":/macosX64Main":[":/macosMain"],":/nativeMain":[":/commonMain"]}'
