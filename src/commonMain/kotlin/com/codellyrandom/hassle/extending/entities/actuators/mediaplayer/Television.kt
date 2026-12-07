@@ -7,9 +7,9 @@ import com.codellyrandom.hassle.extending.entities.SwitchableValue
 import com.codellyrandom.hassle.extending.entities.actuators.onStateValueChangedFrom
 import com.codellyrandom.hassle.observability.Switchable
 import com.codellyrandom.hassle.values.*
-import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 typealias Television = MediaPlayer<TelevisionState, TelevisionSettableState>
 

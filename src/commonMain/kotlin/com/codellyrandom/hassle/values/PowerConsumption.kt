@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable
+@ConsistentCopyVisibility
 data class PowerConsumption private constructor(
     val value: Double,
 ) {

@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Initial.Companion::class)
+@ConsistentCopyVisibility
 data class Initial private constructor(
     val value: Double,
 ) {

@@ -13,9 +13,9 @@ import com.codellyrandom.hassle.values.Brightness
 import com.codellyrandom.hassle.values.FriendlyName
 import com.codellyrandom.hassle.values.ObjectId
 import com.codellyrandom.hassle.values.UserId
-import kotlinx.datetime.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlin.time.Instant
 
 typealias DimmableLight = Actuator<DimmableLightState, DimmableLightSettableState>
 

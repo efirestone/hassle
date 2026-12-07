@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(UnitOfMeasurement.Companion::class)
+@ConsistentCopyVisibility
 data class UnitOfMeasurement private constructor(
     val value: String,
 ) {

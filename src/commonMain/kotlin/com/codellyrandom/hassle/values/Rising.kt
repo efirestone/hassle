@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Rising.Companion::class)
+@ConsistentCopyVisibility
 data class Rising private constructor(
     val value: Boolean,
 ) {

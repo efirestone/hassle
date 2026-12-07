@@ -14,7 +14,6 @@ import com.codellyrandom.hassle.extending.entities.actuators.mediaplayer.MediaRe
 import com.codellyrandom.hassle.extending.entities.actuators.mediaplayer.MediaReceiverStateValue
 import com.codellyrandom.hassle.values.*
 import com.codellyrandom.hassle.withConnection
-import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
@@ -26,6 +25,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
+import kotlin.time.Instant
 
 internal class ActuatorTest {
     @Serializable
