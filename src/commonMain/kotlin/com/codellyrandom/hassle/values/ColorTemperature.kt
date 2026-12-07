@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(ColorTemperature.Companion::class)
+@ConsistentCopyVisibility
 data class ColorTemperature private constructor(
     val value: Int,
     val unit: Unit,

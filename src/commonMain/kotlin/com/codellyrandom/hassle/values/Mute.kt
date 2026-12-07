@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Mute.Companion::class)
+@ConsistentCopyVisibility
 data class Mute private constructor(
     val value: Boolean,
 ) {

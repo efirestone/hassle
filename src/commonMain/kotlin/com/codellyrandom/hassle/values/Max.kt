@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Max.Companion::class)
+@ConsistentCopyVisibility
 data class Max private constructor(
     val value: Double,
 ) {

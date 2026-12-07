@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Step.Companion::class)
+@ConsistentCopyVisibility
 data class Step private constructor(
     val value: Double,
 ) {

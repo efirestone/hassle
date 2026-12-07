@@ -11,6 +11,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(Min.Companion::class)
+@ConsistentCopyVisibility
 data class Min private constructor(
     val value: Double,
 ) {
